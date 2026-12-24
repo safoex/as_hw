@@ -1,0 +1,10 @@
+.env
+.env.*
+.key-file
+results/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.ruff_cache/
+.pytest_cache/

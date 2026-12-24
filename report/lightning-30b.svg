@@ -1,0 +1,1767 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1145" viewBox="0 0 1520 1145" role="img" aria-labelledby="title description">
+<title id="title">Nemotron 3.5 Lightning 30B</title><desc id="description">Rows are agent implementations, columns are tasks. Each group shows input and cached tokens above output tokens and seconds. Amber values lie outside the Tukey fences and do not influence the linear color scale.</desc>
+<style>text {font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1520.000" height="1145" rx="0" fill="#ffffff"/>
+<text x="26" y="42" text-anchor="start" font-size="30" font-weight="700" fill="#172c43">Nemotron 3.5 Lightning 30B</text>
+<text x="26" y="78" text-anchor="start" font-size="21" font-weight="400" fill="#50657a">Reported tokens and elapsed agent time</text>
+<rect x="603" y="14" width="107.000" height="34" rx="3" fill="#e1eff5"/>
+<text x="656" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Input</text>
+<rect x="713" y="14" width="107.000" height="34" rx="3" fill="#e1eff5"/>
+<text x="766" y="38" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Cached</text>
+<rect x="603" y="51" width="107.000" height="34" rx="3" fill="#e1eff5"/>
+<text x="656" y="75" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Output</text>
+<rect x="713" y="51" width="107.000" height="34" rx="3" fill="#e1eff5"/>
+<text x="766" y="75" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Time</text>
+<text x="880" y="41" text-anchor="start" font-size="19" font-weight="400" fill="#50657a">Low</text>
+<rect x="931.0" y="24" width="2.850" height="19" rx="0" fill="#eff6fa"/>
+<rect x="933.7" y="24" width="2.850" height="19" rx="0" fill="#edf5f9"/>
+<rect x="936.4" y="24" width="2.850" height="19" rx="0" fill="#eaf4f8"/>
+<rect x="939.1" y="24" width="2.850" height="19" rx="0" fill="#e8f3f8"/>
+<rect x="941.8" y="24" width="2.850" height="19" rx="0" fill="#e6f2f7"/>
+<rect x="944.5" y="24" width="2.850" height="19" rx="0" fill="#e3f1f6"/>
+<rect x="947.2" y="24" width="2.850" height="19" rx="0" fill="#e1f0f5"/>
+<rect x="949.9" y="24" width="2.850" height="19" rx="0" fill="#dfeff4"/>
+<rect x="952.6" y="24" width="2.850" height="19" rx="0" fill="#ddeef4"/>
+<rect x="955.3" y="24" width="2.850" height="19" rx="0" fill="#daedf3"/>
+<rect x="958.0" y="24" width="2.850" height="19" rx="0" fill="#d8ecf2"/>
+<rect x="960.7" y="24" width="2.850" height="19" rx="0" fill="#d6ebf1"/>
+<rect x="963.4" y="24" width="2.850" height="19" rx="0" fill="#d3eaf1"/>
+<rect x="966.1" y="24" width="2.850" height="19" rx="0" fill="#d1e9f0"/>
+<rect x="968.8" y="24" width="2.850" height="19" rx="0" fill="#cfe8ef"/>
+<rect x="971.5" y="24" width="2.850" height="19" rx="0" fill="#cce7ee"/>
+<rect x="974.2" y="24" width="2.850" height="19" rx="0" fill="#cae6ed"/>
+<rect x="976.9" y="24" width="2.850" height="19" rx="0" fill="#c8e5ed"/>
+<rect x="979.6" y="24" width="2.850" height="19" rx="0" fill="#c5e4ec"/>
+<rect x="982.3" y="24" width="2.850" height="19" rx="0" fill="#c1e2ea"/>
+<rect x="985.0" y="24" width="2.850" height="19" rx="0" fill="#bddfe8"/>
+<rect x="987.7" y="24" width="2.850" height="19" rx="0" fill="#b9dde7"/>
+<rect x="990.4" y="24" width="2.850" height="19" rx="0" fill="#b5dbe5"/>
+<rect x="993.1" y="24" width="2.850" height="19" rx="0" fill="#b2d9e3"/>
+<rect x="995.8" y="24" width="2.850" height="19" rx="0" fill="#aed7e2"/>
+<rect x="998.5" y="24" width="2.850" height="19" rx="0" fill="#aad5e0"/>
+<rect x="1001.2" y="24" width="2.850" height="19" rx="0" fill="#a6d3de"/>
+<rect x="1003.9" y="24" width="2.850" height="19" rx="0" fill="#a2d1dc"/>
+<rect x="1006.6" y="24" width="2.850" height="19" rx="0" fill="#9ecfdb"/>
+<rect x="1009.3" y="24" width="2.850" height="19" rx="0" fill="#9acdd9"/>
+<rect x="1012.0" y="24" width="2.850" height="19" rx="0" fill="#96cbd7"/>
+<rect x="1014.7" y="24" width="2.850" height="19" rx="0" fill="#92c9d6"/>
+<rect x="1017.4" y="24" width="2.850" height="19" rx="0" fill="#8ec6d4"/>
+<rect x="1020.1" y="24" width="2.850" height="19" rx="0" fill="#8ac4d2"/>
+<rect x="1022.8" y="24" width="2.850" height="19" rx="0" fill="#86c2d1"/>
+<rect x="1025.5" y="24" width="2.850" height="19" rx="0" fill="#82c0cf"/>
+<rect x="1028.2" y="24" width="2.850" height="19" rx="0" fill="#7ebecd"/>
+<rect x="1030.9" y="24" width="2.850" height="19" rx="0" fill="#7abbcb"/>
+<rect x="1033.6" y="24" width="2.850" height="19" rx="0" fill="#76b9ca"/>
+<rect x="1036.3" y="24" width="2.850" height="19" rx="0" fill="#72b6c8"/>
+<rect x="1039.0" y="24" width="2.850" height="19" rx="0" fill="#6eb4c6"/>
+<rect x="1041.7" y="24" width="2.850" height="19" rx="0" fill="#6ab1c4"/>
+<rect x="1044.4" y="24" width="2.850" height="19" rx="0" fill="#66afc2"/>
+<rect x="1047.1" y="24" width="2.850" height="19" rx="0" fill="#62acc0"/>
+<rect x="1049.8" y="24" width="2.850" height="19" rx="0" fill="#5eaabe"/>
+<rect x="1052.5" y="24" width="2.850" height="19" rx="0" fill="#5aa7bd"/>
+<rect x="1055.2" y="24" width="2.850" height="19" rx="0" fill="#56a5bb"/>
+<rect x="1057.9" y="24" width="2.850" height="19" rx="0" fill="#52a2b9"/>
+<rect x="1060.6" y="24" width="2.850" height="19" rx="0" fill="#4ea0b7"/>
+<rect x="1063.3" y="24" width="2.850" height="19" rx="0" fill="#4a9db5"/>
+<rect x="1066.0" y="24" width="2.850" height="19" rx="0" fill="#469bb3"/>
+<rect x="1068.7" y="24" width="2.850" height="19" rx="0" fill="#4298b1"/>
+<rect x="1071.4" y="24" width="2.850" height="19" rx="0" fill="#3e96b0"/>
+<rect x="1074.1" y="24" width="2.850" height="19" rx="0" fill="#3a93ae"/>
+<rect x="1076.8" y="24" width="2.850" height="19" rx="0" fill="#3790ab"/>
+<rect x="1079.5" y="24" width="2.850" height="19" rx="0" fill="#368da9"/>
+<rect x="1082.2" y="24" width="2.850" height="19" rx="0" fill="#358aa6"/>
+<rect x="1084.9" y="24" width="2.850" height="19" rx="0" fill="#3486a4"/>
+<rect x="1087.6" y="24" width="2.850" height="19" rx="0" fill="#3383a1"/>
+<rect x="1090.3" y="24" width="2.850" height="19" rx="0" fill="#31809f"/>
+<rect x="1093.0" y="24" width="2.850" height="19" rx="0" fill="#307c9c"/>
+<rect x="1095.7" y="24" width="2.850" height="19" rx="0" fill="#2f7999"/>
+<rect x="1098.4" y="24" width="2.850" height="19" rx="0" fill="#2e7697"/>
+<rect x="1101.1" y="24" width="2.850" height="19" rx="0" fill="#2d7394"/>
+<rect x="1103.8" y="24" width="2.850" height="19" rx="0" fill="#2b6f92"/>
+<rect x="1106.5" y="24" width="2.850" height="19" rx="0" fill="#2a6c8f"/>
+<rect x="1109.2" y="24" width="2.850" height="19" rx="0" fill="#29698c"/>
+<rect x="1111.9" y="24" width="2.850" height="19" rx="0" fill="#28668a"/>
+<rect x="1114.6" y="24" width="2.850" height="19" rx="0" fill="#276287"/>
+<rect x="1117.3" y="24" width="2.850" height="19" rx="0" fill="#265f85"/>
+<rect x="1120.0" y="24" width="2.850" height="19" rx="0" fill="#245c82"/>
+<rect x="1122.7" y="24" width="2.850" height="19" rx="0" fill="#235980"/>
+<rect x="1125.4" y="24" width="2.850" height="19" rx="0" fill="#22567d"/>
+<rect x="1128.1" y="24" width="2.850" height="19" rx="0" fill="#22547b"/>
+<rect x="1130.8" y="24" width="2.850" height="19" rx="0" fill="#215179"/>
+<rect x="1133.5" y="24" width="2.850" height="19" rx="0" fill="#204f76"/>
+<rect x="1136.2" y="24" width="2.850" height="19" rx="0" fill="#1f4d74"/>
+<rect x="1138.9" y="24" width="2.850" height="19" rx="0" fill="#1f4a72"/>
+<rect x="1141.6" y="24" width="2.850" height="19" rx="0" fill="#1e486f"/>
+<rect x="1144.3" y="24" width="2.850" height="19" rx="0" fill="#1d466d"/>
+<rect x="1147.0" y="24" width="2.850" height="19" rx="0" fill="#1d436b"/>
+<rect x="1149.7" y="24" width="2.850" height="19" rx="0" fill="#1c4168"/>
+<rect x="1152.4" y="24" width="2.850" height="19" rx="0" fill="#1b3f66"/>
+<rect x="1155.1" y="24" width="2.850" height="19" rx="0" fill="#1a3c64"/>
+<rect x="1157.8" y="24" width="2.850" height="19" rx="0" fill="#1a3a62"/>
+<rect x="1160.5" y="24" width="2.850" height="19" rx="0" fill="#19375f"/>
+<rect x="1163.2" y="24" width="2.850" height="19" rx="0" fill="#18355d"/>
+<rect x="1165.9" y="24" width="2.850" height="19" rx="0" fill="#17335b"/>
+<rect x="1168.6" y="24" width="2.850" height="19" rx="0" fill="#173058"/>
+<rect x="1171.3" y="24" width="2.850" height="19" rx="0" fill="#162e56"/>
+<text x="1184" y="41" text-anchor="start" font-size="19" font-weight="400" fill="#50657a">High</text>
+<rect x="1260" y="18" width="30.000" height="30" rx="3" fill="#ffe1aa"/>
+<path d="M1280 18h10v10z" fill="#843901"/>
+<text x="1301" y="41" text-anchor="start" font-size="20" font-weight="700" fill="#843901">Outlier</text>
+<text x="880" y="78" text-anchor="start" font-size="19" font-weight="400" fill="#50657a">Each metric uses one scale across all 100 trials.</text>
+<rect x="26" y="103" width="1468.000" height="1" rx="0" fill="#e4eaf0"/>
+<text x="531" y="135" text-anchor="middle" font-size="21" font-weight="700" fill="#50657a">Offline</text>
+<rect x="225" y="145" width="612.000" height="2" rx="0" fill="#e4eaf0"/>
+<text x="1173" y="135" text-anchor="middle" font-size="21" font-weight="700" fill="#50657a">Internet</text>
+<rect x="867" y="145" width="612.000" height="2" rx="0" fill="#e4eaf0"/>
+<text x="29" y="180" text-anchor="start" font-size="18" font-weight="700" fill="#50657a">Exp.</text>
+<text x="88" y="180" text-anchor="start" font-size="18" font-weight="700" fill="#50657a">Agent</text>
+<text x="283" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Downloads</text>
+<text x="407" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Lending</text>
+<text x="531" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Profiles</text>
+<text x="655" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Rollout</text>
+<text x="779" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Telemetry</text>
+<text x="925" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Airports</text>
+<text x="1049" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Emoji</text>
+<text x="1173" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">JSON Patch</text>
+<text x="1297" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Palette</text>
+<text x="1421" y="180" text-anchor="middle" font-size="19" font-weight="700" fill="#172c43">Time zones</text>
+<text x="51" y="240" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">0</text>
+<text x="88" y="240" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">Baseline</text>
+<g><title>Input 1245703</title>
+<rect x="225" y="196" width="57.000" height="36" rx="3" fill="#204f76"/>
+<text x="253.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Cached 1147904</title>
+<rect x="284" y="196" width="57.000" height="36" rx="3" fill="#1f4c74"/>
+<text x="312.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.1m</text>
+</g>
+<g><title>Output 19332</title>
+<rect x="225" y="234" width="57.000" height="36" rx="3" fill="#286589"/>
+<text x="253.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">19k</text>
+</g>
+<g><title>Time 330.0491</title>
+<rect x="284" y="234" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="312.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 267023</title>
+<rect x="349" y="196" width="57.000" height="36" rx="3" fill="#cce6ee"/>
+<text x="377.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">267k</text>
+</g>
+<g><title>Cached 171008</title>
+<rect x="408" y="196" width="57.000" height="36" rx="3" fill="#d6ebf1"/>
+<text x="436.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">171k</text>
+</g>
+<g><title>Output 16396</title>
+<rect x="349" y="234" width="57.000" height="36" rx="3" fill="#3487a4"/>
+<text x="377.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">16k</text>
+</g>
+<g><title>Time 253.1992</title>
+<rect x="408" y="234" width="57.000" height="36" rx="3" fill="#3281a0"/>
+<text x="436.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">253s</text>
+</g>
+<g><title>Input 545205</title>
+<rect x="473" y="196" width="57.000" height="36" rx="3" fill="#8dc6d4"/>
+<text x="501.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">545k</text>
+</g>
+<g><title>Cached 462848</title>
+<rect x="532" y="196" width="57.000" height="36" rx="3" fill="#95cad7"/>
+<text x="560.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">463k</text>
+</g>
+<g><title>Output 21712</title>
+<rect x="473" y="234" width="57.000" height="36" rx="3" fill="#204d75"/>
+<text x="501.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">22k</text>
+</g>
+<g><title>Time 330.0775</title>
+<rect x="532" y="234" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="560.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 29199</title>
+<rect x="597" y="196" width="57.000" height="36" rx="3" fill="#edf5f9"/>
+<text x="625.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">29k</text>
+</g>
+<g><title>Cached 26624</title>
+<rect x="656" y="196" width="57.000" height="36" rx="3" fill="#ecf5f9"/>
+<text x="684.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">27k</text>
+</g>
+<g><title>Output 4204</title>
+<rect x="597" y="234" width="57.000" height="36" rx="3" fill="#d0e8ef"/>
+<text x="625.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.2k</text>
+</g>
+<g><title>Time 49.4312</title>
+<rect x="656" y="234" width="57.000" height="36" rx="3" fill="#d9ecf2"/>
+<text x="684.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">49s</text>
+</g>
+<g><title>Input 36498</title>
+<rect x="721" y="196" width="57.000" height="36" rx="3" fill="#ecf5f9"/>
+<text x="749.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">36k</text>
+</g>
+<g><title>Cached 34304</title>
+<rect x="780" y="196" width="57.000" height="36" rx="3" fill="#ebf4f9"/>
+<text x="808.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">34k</text>
+</g>
+<g><title>Output 4643</title>
+<rect x="721" y="234" width="57.000" height="36" rx="3" fill="#cce7ee"/>
+<text x="749.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.6k</text>
+</g>
+<g><title>Time 46.9002</title>
+<rect x="780" y="234" width="57.000" height="36" rx="3" fill="#daedf3"/>
+<text x="808.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">47s</text>
+</g>
+<g><title>Input 1704480 (high outlier)</title>
+<rect x="867" y="196" width="57.000" height="36" rx="3" fill="#ffe1aa"/>
+<path d="M914 196h10v10z" fill="#843901"/>
+<text x="895.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#843901">1.7m</text>
+</g>
+<g><title>Cached 1529344 (high outlier)</title>
+<rect x="926" y="196" width="57.000" height="36" rx="3" fill="#ffe1aa"/>
+<path d="M973 196h10v10z" fill="#843901"/>
+<text x="954.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#843901">1.5m</text>
+</g>
+<g><title>Output 12330</title>
+<rect x="867" y="234" width="57.000" height="36" rx="3" fill="#64aec1"/>
+<text x="895.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">12k</text>
+</g>
+<g><title>Time 336.2662</title>
+<rect x="926" y="234" width="57.000" height="36" rx="3" fill="#1e476e"/>
+<text x="954.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">336s</text>
+</g>
+<g><title>Input 253648</title>
+<rect x="991" y="196" width="57.000" height="36" rx="3" fill="#cde7ef"/>
+<text x="1019.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">254k</text>
+</g>
+<g><title>Cached 237056</title>
+<rect x="1050" y="196" width="57.000" height="36" rx="3" fill="#cce7ee"/>
+<text x="1078.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">237k</text>
+</g>
+<g><title>Output 4313</title>
+<rect x="991" y="234" width="57.000" height="36" rx="3" fill="#cfe8ef"/>
+<text x="1019.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.3k</text>
+</g>
+<g><title>Time 67.8191</title>
+<rect x="1050" y="234" width="57.000" height="36" rx="3" fill="#cfe8ef"/>
+<text x="1078.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">68s</text>
+</g>
+<g><title>Input 403637</title>
+<rect x="1115" y="196" width="57.000" height="36" rx="3" fill="#afd8e2"/>
+<text x="1143.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">404k</text>
+</g>
+<g><title>Cached 367616</title>
+<rect x="1174" y="196" width="57.000" height="36" rx="3" fill="#aed7e2"/>
+<text x="1202.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">368k</text>
+</g>
+<g><title>Output 18722</title>
+<rect x="1115" y="234" width="57.000" height="36" rx="3" fill="#2a6c8f"/>
+<text x="1143.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">19k</text>
+</g>
+<g><title>Time 287.8831</title>
+<rect x="1174" y="234" width="57.000" height="36" rx="3" fill="#28668a"/>
+<text x="1202.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">288s</text>
+</g>
+<g><title>Input 670966</title>
+<rect x="1239" y="196" width="57.000" height="36" rx="3" fill="#6eb4c6"/>
+<text x="1267.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">671k</text>
+</g>
+<g><title>Cached 643072</title>
+<rect x="1298" y="196" width="57.000" height="36" rx="3" fill="#64aec1"/>
+<text x="1326.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">643k</text>
+</g>
+<g><title>Output 7402</title>
+<rect x="1239" y="234" width="57.000" height="36" rx="3" fill="#aad5e0"/>
+<text x="1267.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">7.4k</text>
+</g>
+<g><title>Time 147.4203</title>
+<rect x="1298" y="234" width="57.000" height="36" rx="3" fill="#8ac4d2"/>
+<text x="1326.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">147s</text>
+</g>
+<g><title>Input 3222906 (high outlier)</title>
+<rect x="1363" y="196" width="57.000" height="36" rx="3" fill="#ffe1aa"/>
+<path d="M1410 196h10v10z" fill="#843901"/>
+<text x="1391.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#843901">3.2m</text>
+</g>
+<g><title>Cached 3054848 (high outlier)</title>
+<rect x="1422" y="196" width="57.000" height="36" rx="3" fill="#ffe1aa"/>
+<path d="M1469 196h10v10z" fill="#843901"/>
+<text x="1450.5" y="220" text-anchor="middle" font-size="18" font-weight="700" fill="#843901">3.1m</text>
+</g>
+<g><title>Output 9407</title>
+<rect x="1363" y="234" width="57.000" height="36" rx="3" fill="#8ec6d4"/>
+<text x="1391.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">9.4k</text>
+</g>
+<g><title>Time 379.98</title>
+<rect x="1422" y="234" width="57.000" height="36" rx="3" fill="#162e56"/>
+<text x="1450.5" y="258" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">380s</text>
+</g>
+<rect x="16" y="275" width="1475.000" height="84" rx="0" fill="#f7f9fb"/>
+<text x="51" y="324" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">1</text>
+<text x="88" y="324" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">Discovery</text>
+<g><title>Input 468309</title>
+<rect x="225" y="280" width="57.000" height="36" rx="3" fill="#9fd0db"/>
+<text x="253.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">468k</text>
+</g>
+<g><title>Cached 389120</title>
+<rect x="284" y="280" width="57.000" height="36" rx="3" fill="#a8d4df"/>
+<text x="312.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">389k</text>
+</g>
+<g><title>Output 19588</title>
+<rect x="225" y="318" width="57.000" height="36" rx="3" fill="#276287"/>
+<text x="253.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">20k</text>
+</g>
+<g><title>Time 340.585</title>
+<rect x="284" y="318" width="57.000" height="36" rx="3" fill="#1d446c"/>
+<text x="312.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">341s</text>
+</g>
+<g><title>Input 13596</title>
+<rect x="349" y="280" width="57.000" height="36" rx="3" fill="#eff6fa"/>
+<text x="377.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">14k</text>
+</g>
+<g><title>Cached 9216</title>
+<rect x="408" y="280" width="57.000" height="36" rx="3" fill="#eff6fa"/>
+<text x="436.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">9.2k</text>
+</g>
+<g><title>Output 4595</title>
+<rect x="349" y="318" width="57.000" height="36" rx="3" fill="#cce7ee"/>
+<text x="377.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.6k</text>
+</g>
+<g><title>Time 104.8227</title>
+<rect x="408" y="318" width="57.000" height="36" rx="3" fill="#b2d9e3"/>
+<text x="436.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">105s</text>
+</g>
+<g><title>Input 16118</title>
+<rect x="473" y="280" width="57.000" height="36" rx="3" fill="#eff6fa"/>
+<text x="501.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">16k</text>
+</g>
+<g><title>Cached 12288</title>
+<rect x="532" y="280" width="57.000" height="36" rx="3" fill="#eff6fa"/>
+<text x="560.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">12k</text>
+</g>
+<g><title>Output 363</title>
+<rect x="473" y="318" width="57.000" height="36" rx="3" fill="#eff6fa"/>
+<text x="501.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">363</text>
+</g>
+<g><title>Time 9.3517</title>
+<rect x="532" y="318" width="57.000" height="36" rx="3" fill="#eff6fa"/>
+<text x="560.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">9s</text>
+</g>
+<g><title>Input 1037293</title>
+<rect x="597" y="280" width="57.000" height="36" rx="3" fill="#2e7596"/>
+<text x="625.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.0m</text>
+</g>
+<g><title>Cached 966144</title>
+<rect x="656" y="280" width="57.000" height="36" rx="3" fill="#2b6f92"/>
+<text x="684.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">966k</text>
+</g>
+<g><title>Output 24455</title>
+<rect x="597" y="318" width="57.000" height="36" rx="3" fill="#19365e"/>
+<text x="625.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">24k</text>
+</g>
+<g><title>Time 330.0548</title>
+<rect x="656" y="318" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="684.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 95828</title>
+<rect x="721" y="280" width="57.000" height="36" rx="3" fill="#e3f1f6"/>
+<text x="749.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">96k</text>
+</g>
+<g><title>Cached 52736</title>
+<rect x="780" y="280" width="57.000" height="36" rx="3" fill="#e8f3f8"/>
+<text x="808.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">53k</text>
+</g>
+<g><title>Output 17065</title>
+<rect x="721" y="318" width="57.000" height="36" rx="3" fill="#317f9e"/>
+<text x="749.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">17k</text>
+</g>
+<g><title>Time 219.8957</title>
+<rect x="780" y="318" width="57.000" height="36" rx="3" fill="#4499b2"/>
+<text x="808.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">220s</text>
+</g>
+<g><title>Input 178085</title>
+<rect x="867" y="280" width="57.000" height="36" rx="3" fill="#d8ecf2"/>
+<text x="895.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">178k</text>
+</g>
+<g><title>Cached 126976</title>
+<rect x="926" y="280" width="57.000" height="36" rx="3" fill="#ddeef4"/>
+<text x="954.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">127k</text>
+</g>
+<g><title>Output 9445</title>
+<rect x="867" y="318" width="57.000" height="36" rx="3" fill="#8dc6d4"/>
+<text x="895.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">9.4k</text>
+</g>
+<g><title>Time 146.8939</title>
+<rect x="926" y="318" width="57.000" height="36" rx="3" fill="#8ac4d2"/>
+<text x="954.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">147s</text>
+</g>
+<g><title>Input 79363</title>
+<rect x="991" y="280" width="57.000" height="36" rx="3" fill="#e6f2f7"/>
+<text x="1019.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">79k</text>
+</g>
+<g><title>Cached 70144</title>
+<rect x="1050" y="280" width="57.000" height="36" rx="3" fill="#e6f2f7"/>
+<text x="1078.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">70k</text>
+</g>
+<g><title>Output 4631</title>
+<rect x="991" y="318" width="57.000" height="36" rx="3" fill="#cce7ee"/>
+<text x="1019.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.6k</text>
+</g>
+<g><title>Time 61.6958</title>
+<rect x="1050" y="318" width="57.000" height="36" rx="3" fill="#d2e9f0"/>
+<text x="1078.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">62s</text>
+</g>
+<g><title>Input 320673</title>
+<rect x="1115" y="280" width="57.000" height="36" rx="3" fill="#c3e2eb"/>
+<text x="1143.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">321k</text>
+</g>
+<g><title>Cached 301568</title>
+<rect x="1174" y="280" width="57.000" height="36" rx="3" fill="#bfe0e9"/>
+<text x="1202.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">302k</text>
+</g>
+<g><title>Output 10210</title>
+<rect x="1115" y="318" width="57.000" height="36" rx="3" fill="#83c0cf"/>
+<text x="1143.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">10k</text>
+</g>
+<g><title>Time 146.9592</title>
+<rect x="1174" y="318" width="57.000" height="36" rx="3" fill="#8ac4d2"/>
+<text x="1202.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">147s</text>
+</g>
+<g><title>Input 1161775</title>
+<rect x="1239" y="280" width="57.000" height="36" rx="3" fill="#255c83"/>
+<text x="1267.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Cached 1061376</title>
+<rect x="1298" y="280" width="57.000" height="36" rx="3" fill="#245b81"/>
+<text x="1326.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.1m</text>
+</g>
+<g><title>Output 11083</title>
+<rect x="1239" y="318" width="57.000" height="36" rx="3" fill="#76b9c9"/>
+<text x="1267.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 295.6174</title>
+<rect x="1298" y="318" width="57.000" height="36" rx="3" fill="#266085"/>
+<text x="1326.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">296s</text>
+</g>
+<g><title>Input 1171913</title>
+<rect x="1363" y="280" width="57.000" height="36" rx="3" fill="#245a81"/>
+<text x="1391.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Cached 944128</title>
+<rect x="1422" y="280" width="57.000" height="36" rx="3" fill="#2d7495"/>
+<text x="1450.5" y="304" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">944k</text>
+</g>
+<g><title>Output 2391</title>
+<rect x="1363" y="318" width="57.000" height="36" rx="3" fill="#deeff4"/>
+<text x="1391.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">2.4k</text>
+</g>
+<g><title>Time 330.1051</title>
+<rect x="1422" y="318" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1450.5" y="342" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<text x="51" y="408" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">2</text>
+<text x="88" y="408" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">Compaction</text>
+<g><title>Input 328697</title>
+<rect x="225" y="364" width="57.000" height="36" rx="3" fill="#c1e1ea"/>
+<text x="253.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">329k</text>
+</g>
+<g><title>Cached 203264</title>
+<rect x="284" y="364" width="57.000" height="36" rx="3" fill="#d1e9f0"/>
+<text x="312.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">203k</text>
+</g>
+<g><title>Output 23452</title>
+<rect x="225" y="402" width="57.000" height="36" rx="3" fill="#1b3f66"/>
+<text x="253.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">23k</text>
+</g>
+<g><title>Time 331.7802</title>
+<rect x="284" y="402" width="57.000" height="36" rx="3" fill="#1e4971"/>
+<text x="312.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">332s</text>
+</g>
+<g><title>Input 452456</title>
+<rect x="349" y="364" width="57.000" height="36" rx="3" fill="#a3d2dd"/>
+<text x="377.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">452k</text>
+</g>
+<g><title>Cached 351744</title>
+<rect x="408" y="364" width="57.000" height="36" rx="3" fill="#b2d9e3"/>
+<text x="436.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">352k</text>
+</g>
+<g><title>Output 22719</title>
+<rect x="349" y="402" width="57.000" height="36" rx="3" fill="#1d456c"/>
+<text x="377.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">23k</text>
+</g>
+<g><title>Time 330.036</title>
+<rect x="408" y="402" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="436.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 56603</title>
+<rect x="473" y="364" width="57.000" height="36" rx="3" fill="#e9f3f8"/>
+<text x="501.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">57k</text>
+</g>
+<g><title>Cached 52224</title>
+<rect x="532" y="364" width="57.000" height="36" rx="3" fill="#e8f3f8"/>
+<text x="560.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">52k</text>
+</g>
+<g><title>Output 5049</title>
+<rect x="473" y="402" width="57.000" height="36" rx="3" fill="#c9e5ed"/>
+<text x="501.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">5.0k</text>
+</g>
+<g><title>Time 60.8544</title>
+<rect x="532" y="402" width="57.000" height="36" rx="3" fill="#d3e9f0"/>
+<text x="560.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">61s</text>
+</g>
+<g><title>Input 53529</title>
+<rect x="597" y="364" width="57.000" height="36" rx="3" fill="#e9f4f8"/>
+<text x="625.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">54k</text>
+</g>
+<g><title>Cached 47104</title>
+<rect x="656" y="364" width="57.000" height="36" rx="3" fill="#e9f3f8"/>
+<text x="684.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">47k</text>
+</g>
+<g><title>Output 6656</title>
+<rect x="597" y="402" width="57.000" height="36" rx="3" fill="#b4dbe4"/>
+<text x="625.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">6.7k</text>
+</g>
+<g><title>Time 124.9187</title>
+<rect x="656" y="402" width="57.000" height="36" rx="3" fill="#9fcfdb"/>
+<text x="684.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">125s</text>
+</g>
+<g><title>Input 36498</title>
+<rect x="721" y="364" width="57.000" height="36" rx="3" fill="#ecf5f9"/>
+<text x="749.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">36k</text>
+</g>
+<g><title>Cached 24064</title>
+<rect x="780" y="364" width="57.000" height="36" rx="3" fill="#edf5f9"/>
+<text x="808.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">24k</text>
+</g>
+<g><title>Output 4643</title>
+<rect x="721" y="402" width="57.000" height="36" rx="3" fill="#cce7ee"/>
+<text x="749.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.6k</text>
+</g>
+<g><title>Time 104.6496</title>
+<rect x="780" y="402" width="57.000" height="36" rx="3" fill="#b2d9e3"/>
+<text x="808.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">105s</text>
+</g>
+<g><title>Input 977569</title>
+<rect x="867" y="364" width="57.000" height="36" rx="3" fill="#3281a0"/>
+<text x="895.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">978k</text>
+</g>
+<g><title>Cached 554496</title>
+<rect x="926" y="364" width="57.000" height="36" rx="3" fill="#7cbdcc"/>
+<text x="954.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">554k</text>
+</g>
+<g><title>Output 4191</title>
+<rect x="867" y="402" width="57.000" height="36" rx="3" fill="#d0e8ef"/>
+<text x="895.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.2k</text>
+</g>
+<g><title>Time 330.0579</title>
+<rect x="926" y="402" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="954.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 1034933</title>
+<rect x="991" y="364" width="57.000" height="36" rx="3" fill="#2e7696"/>
+<text x="1019.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.0m</text>
+</g>
+<g><title>Cached 802304</title>
+<rect x="1050" y="364" width="57.000" height="36" rx="3" fill="#3993ae"/>
+<text x="1078.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">802k</text>
+</g>
+<g><title>Output 11060</title>
+<rect x="991" y="402" width="57.000" height="36" rx="3" fill="#76b9ca"/>
+<text x="1019.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 330.0416</title>
+<rect x="1050" y="402" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1078.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 1276682</title>
+<rect x="1115" y="364" width="57.000" height="36" rx="3" fill="#1f4b72"/>
+<text x="1143.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.3m</text>
+</g>
+<g><title>Cached 1128192</title>
+<rect x="1174" y="364" width="57.000" height="36" rx="3" fill="#204f77"/>
+<text x="1202.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.1m</text>
+</g>
+<g><title>Output 13199</title>
+<rect x="1115" y="402" width="57.000" height="36" rx="3" fill="#58a6bc"/>
+<text x="1143.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">13k</text>
+</g>
+<g><title>Time 330.0365</title>
+<rect x="1174" y="402" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1202.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 1240363</title>
+<rect x="1239" y="364" width="57.000" height="36" rx="3" fill="#215077"/>
+<text x="1267.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Cached 1064448</title>
+<rect x="1298" y="364" width="57.000" height="36" rx="3" fill="#245a81"/>
+<text x="1326.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.1m</text>
+</g>
+<g><title>Output 10961</title>
+<rect x="1239" y="402" width="57.000" height="36" rx="3" fill="#78baca"/>
+<text x="1267.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 330.0368</title>
+<rect x="1298" y="402" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1326.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 870303</title>
+<rect x="1363" y="364" width="57.000" height="36" rx="3" fill="#3d95af"/>
+<text x="1391.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">870k</text>
+</g>
+<g><title>Cached 423936</title>
+<rect x="1422" y="364" width="57.000" height="36" rx="3" fill="#9fcfdb"/>
+<text x="1450.5" y="388" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">424k</text>
+</g>
+<g><title>Output 1615</title>
+<rect x="1363" y="402" width="57.000" height="36" rx="3" fill="#e5f2f7"/>
+<text x="1391.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">1.6k</text>
+</g>
+<g><title>Time 330.1096</title>
+<rect x="1422" y="402" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1450.5" y="426" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<rect x="16" y="443" width="1475.000" height="84" rx="0" fill="#f7f9fb"/>
+<text x="51" y="492" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">3</text>
+<text x="88" y="492" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">A + B</text>
+<g><title>Input 398505</title>
+<rect x="225" y="448" width="57.000" height="36" rx="3" fill="#b0d8e3"/>
+<text x="253.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">399k</text>
+</g>
+<g><title>Cached 332800</title>
+<rect x="284" y="448" width="57.000" height="36" rx="3" fill="#b7dce6"/>
+<text x="312.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">333k</text>
+</g>
+<g><title>Output 19464</title>
+<rect x="225" y="486" width="57.000" height="36" rx="3" fill="#276388"/>
+<text x="253.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">19k</text>
+</g>
+<g><title>Time 330.0373</title>
+<rect x="284" y="486" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="312.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 247156</title>
+<rect x="349" y="448" width="57.000" height="36" rx="3" fill="#cee8ef"/>
+<text x="377.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">247k</text>
+</g>
+<g><title>Cached 149504</title>
+<rect x="408" y="448" width="57.000" height="36" rx="3" fill="#d9edf3"/>
+<text x="436.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">150k</text>
+</g>
+<g><title>Output 25446</title>
+<rect x="349" y="486" width="57.000" height="36" rx="3" fill="#162e56"/>
+<text x="377.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">25k</text>
+</g>
+<g><title>Time 330.0394</title>
+<rect x="408" y="486" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="436.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 336126</title>
+<rect x="473" y="448" width="57.000" height="36" rx="3" fill="#bfe0e9"/>
+<text x="501.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">336k</text>
+</g>
+<g><title>Cached 230912</title>
+<rect x="532" y="448" width="57.000" height="36" rx="3" fill="#cde7ee"/>
+<text x="560.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">231k</text>
+</g>
+<g><title>Output 23526</title>
+<rect x="473" y="486" width="57.000" height="36" rx="3" fill="#1b3e66"/>
+<text x="501.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">24k</text>
+</g>
+<g><title>Time 335.0035</title>
+<rect x="532" y="486" width="57.000" height="36" rx="3" fill="#1e486f"/>
+<text x="560.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">335s</text>
+</g>
+<g><title>Input 242801</title>
+<rect x="597" y="448" width="57.000" height="36" rx="3" fill="#cfe8ef"/>
+<text x="625.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">243k</text>
+</g>
+<g><title>Cached 150016</title>
+<rect x="656" y="448" width="57.000" height="36" rx="3" fill="#d9ecf3"/>
+<text x="684.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">150k</text>
+</g>
+<g><title>Output 24973</title>
+<rect x="597" y="486" width="57.000" height="36" rx="3" fill="#17325a"/>
+<text x="625.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">25k</text>
+</g>
+<g><title>Time 340.5306</title>
+<rect x="656" y="486" width="57.000" height="36" rx="3" fill="#1d446c"/>
+<text x="684.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">341s</text>
+</g>
+<g><title>Input 48215</title>
+<rect x="721" y="448" width="57.000" height="36" rx="3" fill="#eaf4f8"/>
+<text x="749.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">48k</text>
+</g>
+<g><title>Cached 27136</title>
+<rect x="780" y="448" width="57.000" height="36" rx="3" fill="#ecf5f9"/>
+<text x="808.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">27k</text>
+</g>
+<g><title>Output 8527</title>
+<rect x="721" y="486" width="57.000" height="36" rx="3" fill="#9acdd9"/>
+<text x="749.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">8.5k</text>
+</g>
+<g><title>Time 128.7204</title>
+<rect x="780" y="486" width="57.000" height="36" rx="3" fill="#9bcdda"/>
+<text x="808.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">129s</text>
+</g>
+<g><title>Input 657397</title>
+<rect x="867" y="448" width="57.000" height="36" rx="3" fill="#72b6c7"/>
+<text x="895.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">657k</text>
+</g>
+<g><title>Cached 430080</title>
+<rect x="926" y="448" width="57.000" height="36" rx="3" fill="#9dcedb"/>
+<text x="954.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">430k</text>
+</g>
+<g><title>Output 11213</title>
+<rect x="867" y="486" width="57.000" height="36" rx="3" fill="#74b8c9"/>
+<text x="895.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 330.0448</title>
+<rect x="926" y="486" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="954.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 301520</title>
+<rect x="991" y="448" width="57.000" height="36" rx="3" fill="#c7e4ec"/>
+<text x="1019.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">302k</text>
+</g>
+<g><title>Cached 255488</title>
+<rect x="1050" y="448" width="57.000" height="36" rx="3" fill="#c9e5ed"/>
+<text x="1078.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">255k</text>
+</g>
+<g><title>Output 8519</title>
+<rect x="991" y="486" width="57.000" height="36" rx="3" fill="#9acdd9"/>
+<text x="1019.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">8.5k</text>
+</g>
+<g><title>Time 146.6203</title>
+<rect x="1050" y="486" width="57.000" height="36" rx="3" fill="#8ac4d2"/>
+<text x="1078.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">147s</text>
+</g>
+<g><title>Input 283837</title>
+<rect x="1115" y="448" width="57.000" height="36" rx="3" fill="#c9e5ed"/>
+<text x="1143.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">284k</text>
+</g>
+<g><title>Cached 197120</title>
+<rect x="1174" y="448" width="57.000" height="36" rx="3" fill="#d2e9f0"/>
+<text x="1202.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">197k</text>
+</g>
+<g><title>Output 22744</title>
+<rect x="1115" y="486" width="57.000" height="36" rx="3" fill="#1d456c"/>
+<text x="1143.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">23k</text>
+</g>
+<g><title>Time 343.4701</title>
+<rect x="1174" y="486" width="57.000" height="36" rx="3" fill="#1c436a"/>
+<text x="1202.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">343s</text>
+</g>
+<g><title>Input 401886</title>
+<rect x="1239" y="448" width="57.000" height="36" rx="3" fill="#afd8e2"/>
+<text x="1267.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">402k</text>
+</g>
+<g><title>Cached 332288</title>
+<rect x="1298" y="448" width="57.000" height="36" rx="3" fill="#b7dce6"/>
+<text x="1326.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">332k</text>
+</g>
+<g><title>Output 11713</title>
+<rect x="1239" y="486" width="57.000" height="36" rx="3" fill="#6db3c5"/>
+<text x="1267.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">12k</text>
+</g>
+<g><title>Time 187.0827</title>
+<rect x="1298" y="486" width="57.000" height="36" rx="3" fill="#63adc1"/>
+<text x="1326.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">187s</text>
+</g>
+<g><title>Input 568968</title>
+<rect x="1363" y="448" width="57.000" height="36" rx="3" fill="#87c3d1"/>
+<text x="1391.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">569k</text>
+</g>
+<g><title>Cached 400384</title>
+<rect x="1422" y="448" width="57.000" height="36" rx="3" fill="#a5d3de"/>
+<text x="1450.5" y="472" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">400k</text>
+</g>
+<g><title>Output 14132</title>
+<rect x="1363" y="486" width="57.000" height="36" rx="3" fill="#4a9db5"/>
+<text x="1391.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">14k</text>
+</g>
+<g><title>Time 349.227</title>
+<rect x="1422" y="486" width="57.000" height="36" rx="3" fill="#1b3f67"/>
+<text x="1450.5" y="510" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">349s</text>
+</g>
+<text x="51" y="576" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">4</text>
+<text x="88" y="576" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">Fixed rules</text>
+<g><title>Input 458795</title>
+<rect x="225" y="532" width="57.000" height="36" rx="3" fill="#a2d1dc"/>
+<text x="253.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">459k</text>
+</g>
+<g><title>Cached 398336</title>
+<rect x="284" y="532" width="57.000" height="36" rx="3" fill="#a6d3de"/>
+<text x="312.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">398k</text>
+</g>
+<g><title>Output 18317</title>
+<rect x="225" y="570" width="57.000" height="36" rx="3" fill="#2c7092"/>
+<text x="253.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">18k</text>
+</g>
+<g><title>Time 229.7972</title>
+<rect x="284" y="570" width="57.000" height="36" rx="3" fill="#3a93ae"/>
+<text x="312.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">230s</text>
+</g>
+<g><title>Input 522267</title>
+<rect x="349" y="532" width="57.000" height="36" rx="3" fill="#92c9d6"/>
+<text x="377.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">522k</text>
+</g>
+<g><title>Cached 477696</title>
+<rect x="408" y="532" width="57.000" height="36" rx="3" fill="#91c8d5"/>
+<text x="436.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">478k</text>
+</g>
+<g><title>Output 13315</title>
+<rect x="349" y="570" width="57.000" height="36" rx="3" fill="#56a5bb"/>
+<text x="377.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">13k</text>
+</g>
+<g><title>Time 218.306</title>
+<rect x="408" y="570" width="57.000" height="36" rx="3" fill="#459ab3"/>
+<text x="436.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">218s</text>
+</g>
+<g><title>Input 846733</title>
+<rect x="473" y="532" width="57.000" height="36" rx="3" fill="#4399b2"/>
+<text x="501.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">847k</text>
+</g>
+<g><title>Cached 736768</title>
+<rect x="532" y="532" width="57.000" height="36" rx="3" fill="#4b9eb6"/>
+<text x="560.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">737k</text>
+</g>
+<g><title>Output 21415</title>
+<rect x="473" y="570" width="57.000" height="36" rx="3" fill="#205077"/>
+<text x="501.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">21k</text>
+</g>
+<g><title>Time 330.3327</title>
+<rect x="532" y="570" width="57.000" height="36" rx="3" fill="#1f4a71"/>
+<text x="560.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 686757</title>
+<rect x="597" y="532" width="57.000" height="36" rx="3" fill="#6ab2c4"/>
+<text x="625.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">687k</text>
+</g>
+<g><title>Cached 599040</title>
+<rect x="656" y="532" width="57.000" height="36" rx="3" fill="#70b5c7"/>
+<text x="684.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">599k</text>
+</g>
+<g><title>Output 19886</title>
+<rect x="597" y="570" width="57.000" height="36" rx="3" fill="#255e84"/>
+<text x="625.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">20k</text>
+</g>
+<g><title>Time 330.0414</title>
+<rect x="656" y="570" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="684.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 51516</title>
+<rect x="721" y="532" width="57.000" height="36" rx="3" fill="#eaf4f8"/>
+<text x="749.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">52k</text>
+</g>
+<g><title>Cached 41472</title>
+<rect x="780" y="532" width="57.000" height="36" rx="3" fill="#eaf4f8"/>
+<text x="808.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">41k</text>
+</g>
+<g><title>Output 6050</title>
+<rect x="721" y="570" width="57.000" height="36" rx="3" fill="#bddfe8"/>
+<text x="749.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">6.0k</text>
+</g>
+<g><title>Time 88.1021</title>
+<rect x="780" y="570" width="57.000" height="36" rx="3" fill="#c2e2ea"/>
+<text x="808.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">88s</text>
+</g>
+<g><title>Input 1426499</title>
+<rect x="867" y="532" width="57.000" height="36" rx="3" fill="#18355d"/>
+<text x="895.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.4m</text>
+</g>
+<g><title>Cached 1217536</title>
+<rect x="926" y="532" width="57.000" height="36" rx="3" fill="#1c4169"/>
+<text x="954.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Output 7432</title>
+<rect x="867" y="570" width="57.000" height="36" rx="3" fill="#a9d5e0"/>
+<text x="895.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">7.4k</text>
+</g>
+<g><title>Time 275.0886</title>
+<rect x="926" y="570" width="57.000" height="36" rx="3" fill="#2c7092"/>
+<text x="954.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">275s</text>
+</g>
+<g><title>Input 1335862</title>
+<rect x="991" y="532" width="57.000" height="36" rx="3" fill="#1c426a"/>
+<text x="1019.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.3m</text>
+</g>
+<g><title>Cached 1233152</title>
+<rect x="1050" y="532" width="57.000" height="36" rx="3" fill="#1b3f66"/>
+<text x="1078.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Output 14538</title>
+<rect x="991" y="570" width="57.000" height="36" rx="3" fill="#459ab3"/>
+<text x="1019.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">15k</text>
+</g>
+<g><title>Time 278.5269</title>
+<rect x="1050" y="570" width="57.000" height="36" rx="3" fill="#2b6d90"/>
+<text x="1078.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">279s</text>
+</g>
+<g><title>Input 851813</title>
+<rect x="1115" y="532" width="57.000" height="36" rx="3" fill="#4298b2"/>
+<text x="1143.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">852k</text>
+</g>
+<g><title>Cached 785920</title>
+<rect x="1174" y="532" width="57.000" height="36" rx="3" fill="#3e96b0"/>
+<text x="1202.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">786k</text>
+</g>
+<g><title>Output 21735</title>
+<rect x="1115" y="570" width="57.000" height="36" rx="3" fill="#204d74"/>
+<text x="1143.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">22k</text>
+</g>
+<g><title>Time 340.6955</title>
+<rect x="1174" y="570" width="57.000" height="36" rx="3" fill="#1d446c"/>
+<text x="1202.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">341s</text>
+</g>
+<g><title>Input 1226372</title>
+<rect x="1239" y="532" width="57.000" height="36" rx="3" fill="#215279"/>
+<text x="1267.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Cached 1123328</title>
+<rect x="1298" y="532" width="57.000" height="36" rx="3" fill="#215077"/>
+<text x="1326.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.1m</text>
+</g>
+<g><title>Output 11020</title>
+<rect x="1239" y="570" width="57.000" height="36" rx="3" fill="#77b9ca"/>
+<text x="1267.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 331.763</title>
+<rect x="1298" y="570" width="57.000" height="36" rx="3" fill="#1e4971"/>
+<text x="1326.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">332s</text>
+</g>
+<g><title>Input 826759</title>
+<rect x="1363" y="532" width="57.000" height="36" rx="3" fill="#489cb4"/>
+<text x="1391.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">827k</text>
+</g>
+<g><title>Cached 779264</title>
+<rect x="1422" y="532" width="57.000" height="36" rx="3" fill="#4097b0"/>
+<text x="1450.5" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">779k</text>
+</g>
+<g><title>Output 18599</title>
+<rect x="1363" y="570" width="57.000" height="36" rx="3" fill="#2b6d90"/>
+<text x="1391.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">19k</text>
+</g>
+<g><title>Time 330.0407</title>
+<rect x="1422" y="570" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1450.5" y="594" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<rect x="16" y="611" width="1475.000" height="84" rx="0" fill="#f7f9fb"/>
+<text x="51" y="660" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">5</text>
+<text x="88" y="660" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">A + B + C</text>
+<g><title>Input 236928</title>
+<rect x="225" y="616" width="57.000" height="36" rx="3" fill="#d0e8ef"/>
+<text x="253.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">237k</text>
+</g>
+<g><title>Cached 134144</title>
+<rect x="284" y="616" width="57.000" height="36" rx="3" fill="#dceef3"/>
+<text x="312.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">134k</text>
+</g>
+<g><title>Output 16760</title>
+<rect x="225" y="654" width="57.000" height="36" rx="3" fill="#3282a1"/>
+<text x="253.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">17k</text>
+</g>
+<g><title>Time 299.1034</title>
+<rect x="284" y="654" width="57.000" height="36" rx="3" fill="#255d83"/>
+<text x="312.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">299s</text>
+</g>
+<g><title>Input 414338</title>
+<rect x="349" y="616" width="57.000" height="36" rx="3" fill="#acd6e1"/>
+<text x="377.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">414k</text>
+</g>
+<g><title>Cached 337920</title>
+<rect x="408" y="616" width="57.000" height="36" rx="3" fill="#b6dbe5"/>
+<text x="436.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">338k</text>
+</g>
+<g><title>Output 25001</title>
+<rect x="349" y="654" width="57.000" height="36" rx="3" fill="#17325a"/>
+<text x="377.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">25k</text>
+</g>
+<g><title>Time 330.0377</title>
+<rect x="408" y="654" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="436.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 25361</title>
+<rect x="473" y="616" width="57.000" height="36" rx="3" fill="#edf5f9"/>
+<text x="501.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">25k</text>
+</g>
+<g><title>Cached 19968</title>
+<rect x="532" y="616" width="57.000" height="36" rx="3" fill="#edf5f9"/>
+<text x="560.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">20k</text>
+</g>
+<g><title>Output 4782</title>
+<rect x="473" y="654" width="57.000" height="36" rx="3" fill="#cbe6ee"/>
+<text x="501.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.8k</text>
+</g>
+<g><title>Time 48.5245</title>
+<rect x="532" y="654" width="57.000" height="36" rx="3" fill="#d9ecf3"/>
+<text x="560.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">49s</text>
+</g>
+<g><title>Input 244834</title>
+<rect x="597" y="616" width="57.000" height="36" rx="3" fill="#cfe8ef"/>
+<text x="625.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">245k</text>
+</g>
+<g><title>Cached 171008</title>
+<rect x="656" y="616" width="57.000" height="36" rx="3" fill="#d6ebf1"/>
+<text x="684.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">171k</text>
+</g>
+<g><title>Output 16607</title>
+<rect x="597" y="654" width="57.000" height="36" rx="3" fill="#3384a2"/>
+<text x="625.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">17k</text>
+</g>
+<g><title>Time 328.5441</title>
+<rect x="656" y="654" width="57.000" height="36" rx="3" fill="#1f4b72"/>
+<text x="684.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">329s</text>
+</g>
+<g><title>Input 198494</title>
+<rect x="721" y="616" width="57.000" height="36" rx="3" fill="#d5ebf1"/>
+<text x="749.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">198k</text>
+</g>
+<g><title>Cached 132608</title>
+<rect x="780" y="616" width="57.000" height="36" rx="3" fill="#dceef4"/>
+<text x="808.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">133k</text>
+</g>
+<g><title>Output 25172</title>
+<rect x="721" y="654" width="57.000" height="36" rx="3" fill="#173058"/>
+<text x="749.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">25k</text>
+</g>
+<g><title>Time 341.8902</title>
+<rect x="780" y="654" width="57.000" height="36" rx="3" fill="#1d446b"/>
+<text x="808.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">342s</text>
+</g>
+<g><title>Input 411272</title>
+<rect x="867" y="616" width="57.000" height="36" rx="3" fill="#add7e1"/>
+<text x="895.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">411k</text>
+</g>
+<g><title>Cached 346112</title>
+<rect x="926" y="616" width="57.000" height="36" rx="3" fill="#b3dae4"/>
+<text x="954.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">346k</text>
+</g>
+<g><title>Output 6686</title>
+<rect x="867" y="654" width="57.000" height="36" rx="3" fill="#b4dae4"/>
+<text x="895.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">6.7k</text>
+</g>
+<g><title>Time 189.6453</title>
+<rect x="926" y="654" width="57.000" height="36" rx="3" fill="#61acc0"/>
+<text x="954.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">190s</text>
+</g>
+<g><title>Input 532007</title>
+<rect x="991" y="616" width="57.000" height="36" rx="3" fill="#90c7d5"/>
+<text x="1019.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">532k</text>
+</g>
+<g><title>Cached 451072</title>
+<rect x="1050" y="616" width="57.000" height="36" rx="3" fill="#98ccd8"/>
+<text x="1078.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">451k</text>
+</g>
+<g><title>Output 6058</title>
+<rect x="991" y="654" width="57.000" height="36" rx="3" fill="#bddfe8"/>
+<text x="1019.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">6.1k</text>
+</g>
+<g><title>Time 188.2836</title>
+<rect x="1050" y="654" width="57.000" height="36" rx="3" fill="#62acc0"/>
+<text x="1078.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">188s</text>
+</g>
+<g><title>Input 222938</title>
+<rect x="1115" y="616" width="57.000" height="36" rx="3" fill="#d2e9f0"/>
+<text x="1143.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">223k</text>
+</g>
+<g><title>Cached 192000</title>
+<rect x="1174" y="616" width="57.000" height="36" rx="3" fill="#d3eaf0"/>
+<text x="1202.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">192k</text>
+</g>
+<g><title>Output 6542</title>
+<rect x="1115" y="654" width="57.000" height="36" rx="3" fill="#b6dbe5"/>
+<text x="1143.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">6.5k</text>
+</g>
+<g><title>Time 125.1848</title>
+<rect x="1174" y="654" width="57.000" height="36" rx="3" fill="#9fcfdb"/>
+<text x="1202.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">125s</text>
+</g>
+<g><title>Input 564754</title>
+<rect x="1239" y="616" width="57.000" height="36" rx="3" fill="#88c3d2"/>
+<text x="1267.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">565k</text>
+</g>
+<g><title>Cached 477952</title>
+<rect x="1298" y="616" width="57.000" height="36" rx="3" fill="#91c8d5"/>
+<text x="1326.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">478k</text>
+</g>
+<g><title>Output 5408</title>
+<rect x="1239" y="654" width="57.000" height="36" rx="3" fill="#c6e4ec"/>
+<text x="1267.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">5.4k</text>
+</g>
+<g><title>Time 192.398</title>
+<rect x="1298" y="654" width="57.000" height="36" rx="3" fill="#5eaabf"/>
+<text x="1326.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">192s</text>
+</g>
+<g><title>Input 974857</title>
+<rect x="1363" y="616" width="57.000" height="36" rx="3" fill="#3282a0"/>
+<text x="1391.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">975k</text>
+</g>
+<g><title>Cached 868608</title>
+<rect x="1422" y="616" width="57.000" height="36" rx="3" fill="#3385a2"/>
+<text x="1450.5" y="640" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">869k</text>
+</g>
+<g><title>Output 12634</title>
+<rect x="1363" y="654" width="57.000" height="36" rx="3" fill="#60abbf"/>
+<text x="1391.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">13k</text>
+</g>
+<g><title>Time 330.0362</title>
+<rect x="1422" y="654" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1450.5" y="678" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<text x="51" y="744" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">6</text>
+<text x="88" y="744" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">Classifier</text>
+<g><title>Input 610392</title>
+<rect x="225" y="700" width="57.000" height="36" rx="3" fill="#7dbdcd"/>
+<text x="253.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">610k</text>
+</g>
+<g><title>Cached 469504</title>
+<rect x="284" y="700" width="57.000" height="36" rx="3" fill="#93c9d6"/>
+<text x="312.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">470k</text>
+</g>
+<g><title>Output 19999</title>
+<rect x="225" y="738" width="57.000" height="36" rx="3" fill="#255d83"/>
+<text x="253.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">20k</text>
+</g>
+<g><title>Time 347.8091</title>
+<rect x="284" y="738" width="57.000" height="36" rx="3" fill="#1c4068"/>
+<text x="312.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">348s</text>
+</g>
+<g><title>Input 674125</title>
+<rect x="349" y="700" width="57.000" height="36" rx="3" fill="#6eb3c6"/>
+<text x="377.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">674k</text>
+</g>
+<g><title>Cached 487936</title>
+<rect x="408" y="700" width="57.000" height="36" rx="3" fill="#8ec6d4"/>
+<text x="436.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">488k</text>
+</g>
+<g><title>Output 14906</title>
+<rect x="349" y="738" width="57.000" height="36" rx="3" fill="#3f97b0"/>
+<text x="377.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">15k</text>
+</g>
+<g><title>Time 330.0452</title>
+<rect x="408" y="738" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="436.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 88576</title>
+<rect x="473" y="700" width="57.000" height="36" rx="3" fill="#e4f1f6"/>
+<text x="501.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">89k</text>
+</g>
+<g><title>Cached 62976</title>
+<rect x="532" y="700" width="57.000" height="36" rx="3" fill="#e7f2f7"/>
+<text x="560.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">63k</text>
+</g>
+<g><title>Output 4879</title>
+<rect x="473" y="738" width="57.000" height="36" rx="3" fill="#cae6ed"/>
+<text x="501.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.9k</text>
+</g>
+<g><title>Time 116.5501</title>
+<rect x="532" y="738" width="57.000" height="36" rx="3" fill="#a7d3df"/>
+<text x="560.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">117s</text>
+</g>
+<g><title>Input 139622</title>
+<rect x="597" y="700" width="57.000" height="36" rx="3" fill="#ddeef4"/>
+<text x="625.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">140k</text>
+</g>
+<g><title>Cached 91136</title>
+<rect x="656" y="700" width="57.000" height="36" rx="3" fill="#e2f0f6"/>
+<text x="684.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">91k</text>
+</g>
+<g><title>Output 8941</title>
+<rect x="597" y="738" width="57.000" height="36" rx="3" fill="#94cad7"/>
+<text x="625.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">8.9k</text>
+</g>
+<g><title>Time 118.5124</title>
+<rect x="656" y="738" width="57.000" height="36" rx="3" fill="#a5d3de"/>
+<text x="684.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">119s</text>
+</g>
+<g><title>Input 81585</title>
+<rect x="721" y="700" width="57.000" height="36" rx="3" fill="#e5f2f7"/>
+<text x="749.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">82k</text>
+</g>
+<g><title>Cached 62976</title>
+<rect x="780" y="700" width="57.000" height="36" rx="3" fill="#e7f2f7"/>
+<text x="808.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">63k</text>
+</g>
+<g><title>Output 5937</title>
+<rect x="721" y="738" width="57.000" height="36" rx="3" fill="#bee0e9"/>
+<text x="749.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">5.9k</text>
+</g>
+<g><title>Time 145.0673</title>
+<rect x="780" y="738" width="57.000" height="36" rx="3" fill="#8cc5d3"/>
+<text x="808.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">145s</text>
+</g>
+<g><title>Input 1024747</title>
+<rect x="867" y="700" width="57.000" height="36" rx="3" fill="#2e7898"/>
+<text x="895.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.0m</text>
+</g>
+<g><title>Cached 665600</title>
+<rect x="926" y="700" width="57.000" height="36" rx="3" fill="#5eaabf"/>
+<text x="954.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">666k</text>
+</g>
+<g><title>Output 3009</title>
+<rect x="867" y="738" width="57.000" height="36" rx="3" fill="#d9edf3"/>
+<text x="895.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">3.0k</text>
+</g>
+<g><title>Time 330.0739</title>
+<rect x="926" y="738" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="954.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 781897</title>
+<rect x="991" y="700" width="57.000" height="36" rx="3" fill="#53a3b9"/>
+<text x="1019.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">782k</text>
+</g>
+<g><title>Cached 620032</title>
+<rect x="1050" y="700" width="57.000" height="36" rx="3" fill="#6bb2c4"/>
+<text x="1078.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">620k</text>
+</g>
+<g><title>Output 7963</title>
+<rect x="991" y="738" width="57.000" height="36" rx="3" fill="#a2d1dd"/>
+<text x="1019.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">8.0k</text>
+</g>
+<g><title>Time 330.0451</title>
+<rect x="1050" y="738" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1078.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 755268</title>
+<rect x="1115" y="700" width="57.000" height="36" rx="3" fill="#5aa7bc"/>
+<text x="1143.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">755k</text>
+</g>
+<g><title>Cached 661504</title>
+<rect x="1174" y="700" width="57.000" height="36" rx="3" fill="#5fabbf"/>
+<text x="1202.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">662k</text>
+</g>
+<g><title>Output 12938</title>
+<rect x="1115" y="738" width="57.000" height="36" rx="3" fill="#5ca8bd"/>
+<text x="1143.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">13k</text>
+</g>
+<g><title>Time 330.0013</title>
+<rect x="1174" y="738" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1202.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 1477193</title>
+<rect x="1239" y="700" width="57.000" height="36" rx="3" fill="#162e56"/>
+<text x="1267.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.5m</text>
+</g>
+<g><title>Cached 1339392</title>
+<rect x="1298" y="700" width="57.000" height="36" rx="3" fill="#162e56"/>
+<text x="1326.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.3m</text>
+</g>
+<g><title>Output 11391</title>
+<rect x="1239" y="738" width="57.000" height="36" rx="3" fill="#72b6c7"/>
+<text x="1267.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 380.0199</title>
+<rect x="1298" y="738" width="57.000" height="36" rx="3" fill="#162e56"/>
+<text x="1326.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">380s</text>
+</g>
+<g><title>Input 1342518</title>
+<rect x="1363" y="700" width="57.000" height="36" rx="3" fill="#1c4169"/>
+<text x="1391.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.3m</text>
+</g>
+<g><title>Cached 1203200</title>
+<rect x="1422" y="700" width="57.000" height="36" rx="3" fill="#1d446b"/>
+<text x="1450.5" y="724" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Output 6884</title>
+<rect x="1363" y="738" width="57.000" height="36" rx="3" fill="#b1d9e3"/>
+<text x="1391.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">6.9k</text>
+</g>
+<g><title>Time 331.5076</title>
+<rect x="1422" y="738" width="57.000" height="36" rx="3" fill="#1f4971"/>
+<text x="1450.5" y="762" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">332s</text>
+</g>
+<rect x="16" y="779" width="1475.000" height="84" rx="0" fill="#f7f9fb"/>
+<text x="51" y="828" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">7D</text>
+<text x="88" y="828" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">A + B + D</text>
+<g><title>Input 465786</title>
+<rect x="225" y="784" width="57.000" height="36" rx="3" fill="#a0d0dc"/>
+<text x="253.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">466k</text>
+</g>
+<g><title>Cached 251392</title>
+<rect x="284" y="784" width="57.000" height="36" rx="3" fill="#cae6ed"/>
+<text x="312.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">251k</text>
+</g>
+<g><title>Output 23990</title>
+<rect x="225" y="822" width="57.000" height="36" rx="3" fill="#1a3a62"/>
+<text x="253.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">24k</text>
+</g>
+<g><title>Time 340.9808</title>
+<rect x="284" y="822" width="57.000" height="36" rx="3" fill="#1d446c"/>
+<text x="312.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">341s</text>
+</g>
+<g><title>Input 441937</title>
+<rect x="349" y="784" width="57.000" height="36" rx="3" fill="#a6d3de"/>
+<text x="377.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">442k</text>
+</g>
+<g><title>Cached 265216</title>
+<rect x="408" y="784" width="57.000" height="36" rx="3" fill="#c8e5ed"/>
+<text x="436.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">265k</text>
+</g>
+<g><title>Output 19089</title>
+<rect x="349" y="822" width="57.000" height="36" rx="3" fill="#29678b"/>
+<text x="377.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">19k</text>
+</g>
+<g><title>Time 333.5271</title>
+<rect x="408" y="822" width="57.000" height="36" rx="3" fill="#1e4870"/>
+<text x="436.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">334s</text>
+</g>
+<g><title>Input 232279</title>
+<rect x="473" y="784" width="57.000" height="36" rx="3" fill="#d0e9f0"/>
+<text x="501.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">232k</text>
+</g>
+<g><title>Cached 151040</title>
+<rect x="532" y="784" width="57.000" height="36" rx="3" fill="#d9ecf3"/>
+<text x="560.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">151k</text>
+</g>
+<g><title>Output 10568</title>
+<rect x="473" y="822" width="57.000" height="36" rx="3" fill="#7ebdcd"/>
+<text x="501.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 334.754</title>
+<rect x="532" y="822" width="57.000" height="36" rx="3" fill="#1e486f"/>
+<text x="560.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">335s</text>
+</g>
+<g><title>Input 19700</title>
+<rect x="597" y="784" width="57.000" height="36" rx="3" fill="#eef6fa"/>
+<text x="625.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">20k</text>
+</g>
+<g><title>Cached 11776</title>
+<rect x="656" y="784" width="57.000" height="36" rx="3" fill="#eff6fa"/>
+<text x="684.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">12k</text>
+</g>
+<g><title>Output 4434</title>
+<rect x="597" y="822" width="57.000" height="36" rx="3" fill="#cee7ef"/>
+<text x="625.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.4k</text>
+</g>
+<g><title>Time 49.0803</title>
+<rect x="656" y="822" width="57.000" height="36" rx="3" fill="#d9ecf2"/>
+<text x="684.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">49s</text>
+</g>
+<g><title>Input 186590</title>
+<rect x="721" y="784" width="57.000" height="36" rx="3" fill="#d7ebf2"/>
+<text x="749.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">187k</text>
+</g>
+<g><title>Cached 78848</title>
+<rect x="780" y="784" width="57.000" height="36" rx="3" fill="#e4f1f6"/>
+<text x="808.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">79k</text>
+</g>
+<g><title>Output 15723</title>
+<rect x="721" y="822" width="57.000" height="36" rx="3" fill="#378eaa"/>
+<text x="749.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">16k</text>
+</g>
+<g><title>Time 229.9642</title>
+<rect x="780" y="822" width="57.000" height="36" rx="3" fill="#3a93ae"/>
+<text x="808.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">230s</text>
+</g>
+<g><title>Input 768001</title>
+<rect x="867" y="784" width="57.000" height="36" rx="3" fill="#56a5bb"/>
+<text x="895.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">768k</text>
+</g>
+<g><title>Cached 625664</title>
+<rect x="926" y="784" width="57.000" height="36" rx="3" fill="#69b1c4"/>
+<text x="954.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">626k</text>
+</g>
+<g><title>Output 10752</title>
+<rect x="867" y="822" width="57.000" height="36" rx="3" fill="#7bbccc"/>
+<text x="895.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 330.0376</title>
+<rect x="926" y="822" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="954.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 752094</title>
+<rect x="991" y="784" width="57.000" height="36" rx="3" fill="#5aa7bd"/>
+<text x="1019.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">752k</text>
+</g>
+<g><title>Cached 577024</title>
+<rect x="1050" y="784" width="57.000" height="36" rx="3" fill="#76b9ca"/>
+<text x="1078.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">577k</text>
+</g>
+<g><title>Output 8163</title>
+<rect x="991" y="822" width="57.000" height="36" rx="3" fill="#9fcfdb"/>
+<text x="1019.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">8.2k</text>
+</g>
+<g><title>Time 330.0545</title>
+<rect x="1050" y="822" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1078.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<circle cx="1049" cy="821" r="5" fill="#141826" stroke="#fff" stroke-width="1.5"/>
+<g><title>Input 472895</title>
+<rect x="1115" y="784" width="57.000" height="36" rx="3" fill="#9ecfdb"/>
+<text x="1143.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">473k</text>
+</g>
+<g><title>Cached 325120</title>
+<rect x="1174" y="784" width="57.000" height="36" rx="3" fill="#b9dde6"/>
+<text x="1202.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">325k</text>
+</g>
+<g><title>Output 13910</title>
+<rect x="1115" y="822" width="57.000" height="36" rx="3" fill="#4e9fb7"/>
+<text x="1143.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">14k</text>
+</g>
+<g><title>Time 330.0426</title>
+<rect x="1174" y="822" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1202.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 522894</title>
+<rect x="1239" y="784" width="57.000" height="36" rx="3" fill="#92c9d6"/>
+<text x="1267.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">523k</text>
+</g>
+<g><title>Cached 429568</title>
+<rect x="1298" y="784" width="57.000" height="36" rx="3" fill="#9dcfdb"/>
+<text x="1326.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">430k</text>
+</g>
+<g><title>Output 7510</title>
+<rect x="1239" y="822" width="57.000" height="36" rx="3" fill="#a8d4df"/>
+<text x="1267.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">7.5k</text>
+</g>
+<g><title>Time 214.1491</title>
+<rect x="1298" y="822" width="57.000" height="36" rx="3" fill="#499db5"/>
+<text x="1326.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">214s</text>
+</g>
+<g><title>Input 686746</title>
+<rect x="1363" y="784" width="57.000" height="36" rx="3" fill="#6ab2c4"/>
+<text x="1391.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">687k</text>
+</g>
+<g><title>Cached 457728</title>
+<rect x="1422" y="784" width="57.000" height="36" rx="3" fill="#96cbd7"/>
+<text x="1450.5" y="808" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">458k</text>
+</g>
+<g><title>Output 5443</title>
+<rect x="1363" y="822" width="57.000" height="36" rx="3" fill="#c5e4ec"/>
+<text x="1391.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">5.4k</text>
+</g>
+<g><title>Time 330.0547</title>
+<rect x="1422" y="822" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1450.5" y="846" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<text x="51" y="912" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">7E</text>
+<text x="88" y="912" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">Fold output</text>
+<g><title>Input 922251</title>
+<rect x="225" y="868" width="57.000" height="36" rx="3" fill="#368ca8"/>
+<text x="253.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">922k</text>
+</g>
+<g><title>Cached 783360</title>
+<rect x="284" y="868" width="57.000" height="36" rx="3" fill="#3e96b0"/>
+<text x="312.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">783k</text>
+</g>
+<g><title>Output 13649</title>
+<rect x="225" y="906" width="57.000" height="36" rx="3" fill="#51a2b9"/>
+<text x="253.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">14k</text>
+</g>
+<g><title>Time 334.5476</title>
+<rect x="284" y="906" width="57.000" height="36" rx="3" fill="#1e486f"/>
+<text x="312.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">335s</text>
+</g>
+<g><title>Input 669266</title>
+<rect x="349" y="868" width="57.000" height="36" rx="3" fill="#6fb4c6"/>
+<text x="377.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">669k</text>
+</g>
+<g><title>Cached 551168</title>
+<rect x="408" y="868" width="57.000" height="36" rx="3" fill="#7dbdcd"/>
+<text x="436.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">551k</text>
+</g>
+<g><title>Output 23040</title>
+<rect x="349" y="906" width="57.000" height="36" rx="3" fill="#1c426a"/>
+<text x="377.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">23k</text>
+</g>
+<g><title>Time 330.0341</title>
+<rect x="408" y="906" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="436.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<circle cx="407" cy="905" r="5" fill="#141826" stroke="#fff" stroke-width="1.5"/>
+<g><title>Input 594975</title>
+<rect x="473" y="868" width="57.000" height="36" rx="3" fill="#81c0ce"/>
+<text x="501.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">595k</text>
+</g>
+<g><title>Cached 479744</title>
+<rect x="532" y="868" width="57.000" height="36" rx="3" fill="#90c8d5"/>
+<text x="560.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">480k</text>
+</g>
+<g><title>Output 20124</title>
+<rect x="473" y="906" width="57.000" height="36" rx="3" fill="#245c82"/>
+<text x="501.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">20k</text>
+</g>
+<g><title>Time 334.7543</title>
+<rect x="532" y="906" width="57.000" height="36" rx="3" fill="#1e486f"/>
+<text x="560.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">335s</text>
+</g>
+<g><title>Input 673905</title>
+<rect x="597" y="868" width="57.000" height="36" rx="3" fill="#6eb3c6"/>
+<text x="625.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">674k</text>
+</g>
+<g><title>Cached 525312</title>
+<rect x="656" y="868" width="57.000" height="36" rx="3" fill="#84c1d0"/>
+<text x="684.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">525k</text>
+</g>
+<g><title>Output 14397</title>
+<rect x="597" y="906" width="57.000" height="36" rx="3" fill="#479bb4"/>
+<text x="625.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">14k</text>
+</g>
+<g><title>Time 348.5201</title>
+<rect x="656" y="906" width="57.000" height="36" rx="3" fill="#1c4067"/>
+<text x="684.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">349s</text>
+</g>
+<g><title>Input 447634</title>
+<rect x="721" y="868" width="57.000" height="36" rx="3" fill="#a4d2de"/>
+<text x="749.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">448k</text>
+</g>
+<g><title>Cached 368640</title>
+<rect x="780" y="868" width="57.000" height="36" rx="3" fill="#add7e1"/>
+<text x="808.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">369k</text>
+</g>
+<g><title>Output 25325</title>
+<rect x="721" y="906" width="57.000" height="36" rx="3" fill="#162f57"/>
+<text x="749.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">25k</text>
+</g>
+<g><title>Time 339.3238</title>
+<rect x="780" y="906" width="57.000" height="36" rx="3" fill="#1d456d"/>
+<text x="808.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">339s</text>
+</g>
+<g><title>Input 1057706</title>
+<rect x="867" y="868" width="57.000" height="36" rx="3" fill="#2c7193"/>
+<text x="895.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.1m</text>
+</g>
+<g><title>Cached 899072</title>
+<rect x="926" y="868" width="57.000" height="36" rx="3" fill="#317e9d"/>
+<text x="954.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">899k</text>
+</g>
+<g><title>Output 12631</title>
+<rect x="867" y="906" width="57.000" height="36" rx="3" fill="#60abbf"/>
+<text x="895.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">13k</text>
+</g>
+<g><title>Time 315.2161</title>
+<rect x="926" y="906" width="57.000" height="36" rx="3" fill="#21537a"/>
+<text x="954.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">315s</text>
+</g>
+<g><title>Input 759191</title>
+<rect x="991" y="868" width="57.000" height="36" rx="3" fill="#59a6bc"/>
+<text x="1019.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">759k</text>
+</g>
+<g><title>Cached 651264</title>
+<rect x="1050" y="868" width="57.000" height="36" rx="3" fill="#62acc0"/>
+<text x="1078.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">651k</text>
+</g>
+<g><title>Output 12535</title>
+<rect x="991" y="906" width="57.000" height="36" rx="3" fill="#61acc0"/>
+<text x="1019.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">13k</text>
+</g>
+<g><title>Time 330.0371</title>
+<rect x="1050" y="906" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1078.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 549742</title>
+<rect x="1115" y="868" width="57.000" height="36" rx="3" fill="#8cc5d3"/>
+<text x="1143.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">550k</text>
+</g>
+<g><title>Cached 460800</title>
+<rect x="1174" y="868" width="57.000" height="36" rx="3" fill="#95cad7"/>
+<text x="1202.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">461k</text>
+</g>
+<g><title>Output 18310</title>
+<rect x="1115" y="906" width="57.000" height="36" rx="3" fill="#2c7192"/>
+<text x="1143.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">18k</text>
+</g>
+<g><title>Time 330.1931</title>
+<rect x="1174" y="906" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1202.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 410812</title>
+<rect x="1239" y="868" width="57.000" height="36" rx="3" fill="#add7e1"/>
+<text x="1267.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">411k</text>
+</g>
+<g><title>Cached 344576</title>
+<rect x="1298" y="868" width="57.000" height="36" rx="3" fill="#b4dae4"/>
+<text x="1326.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">345k</text>
+</g>
+<g><title>Output 10808</title>
+<rect x="1239" y="906" width="57.000" height="36" rx="3" fill="#7abbcb"/>
+<text x="1267.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 194.8743</title>
+<rect x="1298" y="906" width="57.000" height="36" rx="3" fill="#5ca8bd"/>
+<text x="1326.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">195s</text>
+</g>
+<g><title>Input 926701</title>
+<rect x="1363" y="868" width="57.000" height="36" rx="3" fill="#358ba8"/>
+<text x="1391.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">927k</text>
+</g>
+<g><title>Cached 806400</title>
+<rect x="1422" y="868" width="57.000" height="36" rx="3" fill="#3892ad"/>
+<text x="1450.5" y="892" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">806k</text>
+</g>
+<g><title>Output 11801</title>
+<rect x="1363" y="906" width="57.000" height="36" rx="3" fill="#6cb2c5"/>
+<text x="1391.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">12k</text>
+</g>
+<g><title>Time 330.0376</title>
+<rect x="1422" y="906" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1450.5" y="930" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<rect x="16" y="947" width="1475.000" height="84" rx="0" fill="#f7f9fb"/>
+<text x="51" y="996" text-anchor="middle" font-size="19" font-weight="700" fill="#50657a">8</text>
+<text x="88" y="996" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">A + B + E</text>
+<g><title>Input 206125</title>
+<rect x="225" y="952" width="57.000" height="36" rx="3" fill="#d4eaf1"/>
+<text x="253.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">206k</text>
+</g>
+<g><title>Cached 159744</title>
+<rect x="284" y="952" width="57.000" height="36" rx="3" fill="#d8ecf2"/>
+<text x="312.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">160k</text>
+</g>
+<g><title>Output 7233</title>
+<rect x="225" y="990" width="57.000" height="36" rx="3" fill="#acd6e1"/>
+<text x="253.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">7.2k</text>
+</g>
+<g><title>Time 144.6658</title>
+<rect x="284" y="990" width="57.000" height="36" rx="3" fill="#8cc5d3"/>
+<text x="312.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">145s</text>
+</g>
+<g><title>Input 273860</title>
+<rect x="349" y="952" width="57.000" height="36" rx="3" fill="#cbe6ee"/>
+<text x="377.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">274k</text>
+</g>
+<g><title>Cached 158208</title>
+<rect x="408" y="952" width="57.000" height="36" rx="3" fill="#d8ecf2"/>
+<text x="436.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">158k</text>
+</g>
+<g><title>Output 18916</title>
+<rect x="349" y="990" width="57.000" height="36" rx="3" fill="#29698d"/>
+<text x="377.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">19k</text>
+</g>
+<g><title>Time 336.2059</title>
+<rect x="408" y="990" width="57.000" height="36" rx="3" fill="#1e476e"/>
+<text x="436.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">336s</text>
+</g>
+<g><title>Input 155597</title>
+<rect x="473" y="952" width="57.000" height="36" rx="3" fill="#dbedf3"/>
+<text x="501.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">156k</text>
+</g>
+<g><title>Cached 117248</title>
+<rect x="532" y="952" width="57.000" height="36" rx="3" fill="#deeff4"/>
+<text x="560.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">117k</text>
+</g>
+<g><title>Output 11014</title>
+<rect x="473" y="990" width="57.000" height="36" rx="3" fill="#77b9ca"/>
+<text x="501.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">11k</text>
+</g>
+<g><title>Time 273.2777</title>
+<rect x="532" y="990" width="57.000" height="36" rx="3" fill="#2c7293"/>
+<text x="560.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">273s</text>
+</g>
+<g><title>Input 325698</title>
+<rect x="597" y="952" width="57.000" height="36" rx="3" fill="#c1e2ea"/>
+<text x="625.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">326k</text>
+</g>
+<g><title>Cached 191744</title>
+<rect x="656" y="952" width="57.000" height="36" rx="3" fill="#d3eaf0"/>
+<text x="684.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">192k</text>
+</g>
+<g><title>Output 16068</title>
+<rect x="597" y="990" width="57.000" height="36" rx="3" fill="#358aa7"/>
+<text x="625.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">16k</text>
+</g>
+<g><title>Time 330.0372</title>
+<rect x="656" y="990" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="684.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<circle cx="655" cy="989" r="5" fill="#141826" stroke="#fff" stroke-width="1.5"/>
+<g><title>Input 54773</title>
+<rect x="721" y="952" width="57.000" height="36" rx="3" fill="#e9f3f8"/>
+<text x="749.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">55k</text>
+</g>
+<g><title>Cached 31232</title>
+<rect x="780" y="952" width="57.000" height="36" rx="3" fill="#ecf5f9"/>
+<text x="808.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">31k</text>
+</g>
+<g><title>Output 4881</title>
+<rect x="721" y="990" width="57.000" height="36" rx="3" fill="#cae6ed"/>
+<text x="749.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">4.9k</text>
+</g>
+<g><title>Time 74.5198</title>
+<rect x="780" y="990" width="57.000" height="36" rx="3" fill="#cbe6ee"/>
+<text x="808.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">75s</text>
+</g>
+<g><title>Input 1229524</title>
+<rect x="867" y="952" width="57.000" height="36" rx="3" fill="#215279"/>
+<text x="895.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.2m</text>
+</g>
+<g><title>Cached 1099520</title>
+<rect x="926" y="952" width="57.000" height="36" rx="3" fill="#22547b"/>
+<text x="954.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1.1m</text>
+</g>
+<g><title>Output 8994</title>
+<rect x="867" y="990" width="57.000" height="36" rx="3" fill="#94c9d6"/>
+<text x="895.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">9.0k</text>
+</g>
+<g><title>Time 330.0443</title>
+<rect x="926" y="990" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="954.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 456958</title>
+<rect x="991" y="952" width="57.000" height="36" rx="3" fill="#a2d1dd"/>
+<text x="1019.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">457k</text>
+</g>
+<g><title>Cached 308992</title>
+<rect x="1050" y="952" width="57.000" height="36" rx="3" fill="#bddfe8"/>
+<text x="1078.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">309k</text>
+</g>
+<g><title>Output 13099</title>
+<rect x="991" y="990" width="57.000" height="36" rx="3" fill="#59a7bc"/>
+<text x="1019.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">13k</text>
+</g>
+<g><title>Time 294.2139</title>
+<rect x="1050" y="990" width="57.000" height="36" rx="3" fill="#266186"/>
+<text x="1078.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">294s</text>
+</g>
+<g><title>Input 191846</title>
+<rect x="1115" y="952" width="57.000" height="36" rx="3" fill="#d6ebf1"/>
+<text x="1143.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">192k</text>
+</g>
+<g><title>Cached 145408</title>
+<rect x="1174" y="952" width="57.000" height="36" rx="3" fill="#daedf3"/>
+<text x="1202.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">145k</text>
+</g>
+<g><title>Output 6834</title>
+<rect x="1115" y="990" width="57.000" height="36" rx="3" fill="#b2d9e3"/>
+<text x="1143.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">6.8k</text>
+</g>
+<g><title>Time 148.5841</title>
+<rect x="1174" y="990" width="57.000" height="36" rx="3" fill="#89c4d2"/>
+<text x="1202.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">149s</text>
+</g>
+<g><title>Input 675249</title>
+<rect x="1239" y="952" width="57.000" height="36" rx="3" fill="#6db3c5"/>
+<text x="1267.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">675k</text>
+</g>
+<g><title>Cached 536064</title>
+<rect x="1298" y="952" width="57.000" height="36" rx="3" fill="#81c0cf"/>
+<text x="1326.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">536k</text>
+</g>
+<g><title>Output 14892</title>
+<rect x="1239" y="990" width="57.000" height="36" rx="3" fill="#3f97b0"/>
+<text x="1267.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">15k</text>
+</g>
+<g><title>Time 330.0408</title>
+<rect x="1298" y="990" width="57.000" height="36" rx="3" fill="#1f4a72"/>
+<text x="1326.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">330s</text>
+</g>
+<g><title>Input 687702</title>
+<rect x="1363" y="952" width="57.000" height="36" rx="3" fill="#6ab1c4"/>
+<text x="1391.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">688k</text>
+</g>
+<g><title>Cached 547328</title>
+<rect x="1422" y="952" width="57.000" height="36" rx="3" fill="#7ebecd"/>
+<text x="1450.5" y="976" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">547k</text>
+</g>
+<g><title>Output 15396</title>
+<rect x="1363" y="990" width="57.000" height="36" rx="3" fill="#3892ad"/>
+<text x="1391.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#071628">15k</text>
+</g>
+<g><title>Time 333.1452</title>
+<rect x="1422" y="990" width="57.000" height="36" rx="3" fill="#1e4970"/>
+<text x="1450.5" y="1014" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">333s</text>
+</g>
+<rect x="26" y="1045" width="1468.000" height="1" rx="0" fill="#e4eaf0"/>
+<text x="26" y="1082" text-anchor="start" font-size="20" font-weight="700" fill="#172c43">Inlier ranges</text>
+<text x="225" y="1082" text-anchor="start" font-size="20" font-weight="400" fill="#172c43">Input   14k – 1.5m</text>
+<text x="546" y="1082" text-anchor="start" font-size="20" font-weight="400" fill="#172c43">Cached   9.2k – 1.3m</text>
+<text x="867" y="1082" text-anchor="start" font-size="20" font-weight="400" fill="#172c43">Output   363 – 25k</text>
+<text x="1188" y="1082" text-anchor="start" font-size="20" font-weight="400" fill="#172c43">Time   9s – 380s</text>
+<text x="26" y="1123" text-anchor="start" font-size="19" font-weight="400" fill="#50657a">4 outlying values excluded from color ranges only. Input includes cache hits. A center dot marks incomplete usage reporting.</text>
+</svg>

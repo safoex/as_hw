@@ -1,0 +1,134 @@
+{
+  "checked_at": "2026-12-24T11:43:54.978956+00:00",
+  "guide_characters": 18316,
+  "tools": {
+    "exa_search": {
+      "ok": true,
+      "seconds": 0.493
+    },
+    "npm_release": {
+      "ok": true,
+      "seconds": 0.163
+    },
+    "jsdelivr_versions": {
+      "ok": true,
+      "seconds": 0.188
+    },
+    "cdnjs_library": {
+      "ok": true,
+      "seconds": 0.181
+    },
+    "crate_info": {
+      "ok": true,
+      "seconds": 0.672
+    },
+    "sample_post": {
+      "ok": true,
+      "seconds": 0.068
+    },
+    "news_item": {
+      "ok": true,
+      "seconds": 0.275
+    },
+    "color_lookup": {
+      "ok": true,
+      "seconds": 0.338
+    },
+    "emoji_group": {
+      "ok": true,
+      "seconds": 0.179
+    },
+    "country_info": {
+      "ok": true,
+      "seconds": 0.087
+    },
+    "holiday_calendar": {
+      "ok": true,
+      "seconds": 0.151
+    },
+    "postal_lookup": {
+      "ok": true,
+      "seconds": 0.086
+    },
+    "geocode_city": {
+      "ok": true,
+      "seconds": 0.674
+    },
+    "sun_times": {
+      "ok": true,
+      "seconds": 0.174
+    },
+    "historic_fx": {
+      "ok": true,
+      "seconds": 0.073
+    },
+    "paper_search": {
+      "ok": true,
+      "seconds": 3.326
+    },
+    "book_search": {
+      "ok": true,
+      "seconds": 0.681
+    },
+    "define_word": {
+      "ok": true,
+      "seconds": 0.127
+    },
+    "related_words": {
+      "ok": true,
+      "seconds": 0.126
+    },
+    "earthquake_events": {
+      "ok": true,
+      "seconds": 0.093
+    },
+    "encyclopedia_intro": {
+      "ok": true,
+      "seconds": 0.186
+    },
+    "airport_profile": {
+      "ok": true,
+      "seconds": 0.804
+    },
+    "emoji_examples": {
+      "ok": true,
+      "seconds": 1.09
+    },
+    "patch_examples": {
+      "ok": true,
+      "seconds": 1.081
+    },
+    "palette_source": {
+      "ok": true,
+      "seconds": 0.35
+    },
+    "zone_source": {
+      "ok": true,
+      "seconds": 0.44
+    },
+    "probe_rollout": {
+      "ok": true,
+      "seconds": 0.078
+    },
+    "probe_lending": {
+      "ok": true,
+      "seconds": 0.08
+    },
+    "probe_profiles": {
+      "ok": true,
+      "seconds": 0.043
+    },
+    "probe_telemetry": {
+      "ok": true,
+      "seconds": 0.041
+    },
+    "probe_download": {
+      "ok": true,
+      "seconds": 0.043
+    },
+    "bash": {
+      "ok": true,
+      "seconds": 0.023
+    }
+  }
+}

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="578" viewBox="0 0 1240 578" role="img" aria-labelledby="title description">
+<title id="title">Test results and tool use by model</title><desc id="description">Hidden test methods passed by task and tool-use patterns by model. Counts for source access cover online tasks only.</desc>
+<style>text {font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1240.000" height="578" rx="0" fill="#ffffff"/>
+<text x="26" y="42" text-anchor="start" font-size="30" font-weight="700" fill="#172c43">Test results and tool use by model</text>
+<rect x="705" y="24" width="22.000" height="14" rx="3" fill="#8d4a9b"/>
+<text x="738" y="38" text-anchor="start" font-size="20" font-weight="700" fill="#8d4a9b">Lightning 30B</text>
+<rect x="955" y="24" width="22.000" height="14" rx="3" fill="#087962"/>
+<text x="988" y="38" text-anchor="start" font-size="20" font-weight="700" fill="#087962">Super VL 120B</text>
+<rect x="26" y="64" width="1188.000" height="1" rx="0" fill="#e4eaf0"/>
+<text x="26" y="100" text-anchor="start" font-size="22" font-weight="700" fill="#172c43">Hidden test methods passed</text>
+<text x="618" y="100" text-anchor="start" font-size="22" font-weight="700" fill="#172c43">Trials with each outcome</text>
+<rect x="580" y="83" width="1.000" height="415" rx="0" fill="#e4eaf0"/>
+<text x="26" y="144" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Downloads</text>
+<rect x="157" y="124" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="124" width="45.286" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="135" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">10/70</text>
+<rect x="157" y="141" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="141" width="176.614" height="11" rx="2" fill="#087962"/>
+<text x="486" y="152" text-anchor="start" font-size="16" font-weight="700" fill="#087962">39/70</text>
+<text x="26" y="182" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Lending</text>
+<rect x="157" y="162" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="162" width="121.517" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="173" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">23/60</text>
+<rect x="157" y="179" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="179" width="158.500" height="11" rx="2" fill="#087962"/>
+<text x="486" y="190" text-anchor="start" font-size="16" font-weight="700" fill="#087962">30/60</text>
+<text x="26" y="220" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Profiles</text>
+<rect x="157" y="200" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="200" width="43.587" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="211" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">11/80</text>
+<rect x="157" y="217" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="217" width="31.700" height="11" rx="2" fill="#087962"/>
+<text x="486" y="228" text-anchor="start" font-size="16" font-weight="700" fill="#087962">8/80</text>
+<text x="26" y="258" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Rollout</text>
+<rect x="157" y="238" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="238" width="110.950" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="249" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">21/60</text>
+<rect x="157" y="255" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="255" width="216.617" height="11" rx="2" fill="#087962"/>
+<text x="486" y="266" text-anchor="start" font-size="16" font-weight="700" fill="#087962">41/60</text>
+<text x="26" y="296" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Telemetry</text>
+<rect x="157" y="276" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="276" width="49.814" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="287" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">11/70</text>
+<rect x="157" y="293" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="293" width="131.329" height="11" rx="2" fill="#087962"/>
+<text x="486" y="304" text-anchor="start" font-size="16" font-weight="700" fill="#087962">29/70</text>
+<text x="26" y="334" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Airports</text>
+<rect x="157" y="314" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="314" width="57.060" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="325" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">9/50</text>
+<rect x="157" y="331" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="331" width="202.880" height="11" rx="2" fill="#087962"/>
+<text x="486" y="342" text-anchor="start" font-size="16" font-weight="700" fill="#087962">32/50</text>
+<text x="26" y="372" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Emoji</text>
+<rect x="157" y="352" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="352" width="105.667" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="363" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">20/60</text>
+<rect x="157" y="369" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="369" width="295.867" height="11" rx="2" fill="#087962"/>
+<text x="486" y="380" text-anchor="start" font-size="16" font-weight="700" fill="#087962">56/60</text>
+<text x="26" y="410" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">JSON Patch</text>
+<rect x="157" y="390" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="390" width="35.222" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="401" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">6/54</text>
+<rect x="157" y="407" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="407" width="169.067" height="11" rx="2" fill="#087962"/>
+<text x="486" y="418" text-anchor="start" font-size="16" font-weight="700" fill="#087962">32/60</text>
+<text x="26" y="448" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Palette</text>
+<rect x="157" y="428" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="428" width="52.833" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="439" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">10/60</text>
+<rect x="157" y="445" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="445" width="285.300" height="11" rx="2" fill="#087962"/>
+<text x="486" y="456" text-anchor="start" font-size="16" font-weight="700" fill="#087962">54/60</text>
+<text x="26" y="486" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Time zones</text>
+<rect x="157" y="466" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="466" width="6.340" height="11" rx="2" fill="#8d4a9b"/>
+<text x="486" y="477" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">1/50</text>
+<rect x="157" y="483" width="317.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="157" y="483" width="221.900" height="11" rx="2" fill="#087962"/>
+<text x="486" y="494" text-anchor="start" font-size="16" font-weight="700" fill="#087962">35/50</text>
+<text x="618" y="144" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Reached time limit</text>
+<rect x="826" y="124" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="124" width="167.440" height="11" rx="2" fill="#8d4a9b"/>
+<text x="1137" y="135" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">56/100</text>
+<rect x="826" y="141" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="141" width="95.680" height="11" rx="2" fill="#087962"/>
+<text x="1137" y="152" text-anchor="start" font-size="16" font-weight="700" fill="#087962">32/100</text>
+<text x="618" y="194" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Reached output limit</text>
+<rect x="826" y="174" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="174" width="89.700" height="11" rx="2" fill="#8d4a9b"/>
+<text x="1137" y="185" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">30/100</text>
+<rect x="826" y="191" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="191" width="56.810" height="11" rx="2" fill="#087962"/>
+<text x="1137" y="202" text-anchor="start" font-size="16" font-weight="700" fill="#087962">19/100</text>
+<text x="618" y="244" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Same call 5+ times</text>
+<rect x="826" y="224" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="224" width="41.860" height="11" rx="2" fill="#8d4a9b"/>
+<text x="1137" y="235" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">14/100</text>
+<rect x="826" y="241" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<text x="1137" y="252" text-anchor="start" font-size="16" font-weight="700" fill="#087962">0/100</text>
+<text x="618" y="294" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">One test short</text>
+<rect x="826" y="274" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="274" width="20.930" height="11" rx="2" fill="#8d4a9b"/>
+<text x="1137" y="285" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">7/100</text>
+<rect x="826" y="291" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="291" width="38.870" height="11" rx="2" fill="#087962"/>
+<text x="1137" y="302" text-anchor="start" font-size="16" font-weight="700" fill="#087962">13/100</text>
+<text x="618" y="389" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Used task inspector</text>
+<rect x="826" y="369" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="369" width="53.820" height="11" rx="2" fill="#8d4a9b"/>
+<text x="1137" y="380" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">9/50</text>
+<rect x="826" y="386" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="386" width="299.000" height="11" rx="2" fill="#087962"/>
+<text x="1137" y="397" text-anchor="start" font-size="16" font-weight="700" fill="#087962">50/50</text>
+<text x="618" y="439" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Tried fetch with URL</text>
+<rect x="826" y="419" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="419" width="191.360" height="11" rx="2" fill="#8d4a9b"/>
+<text x="1137" y="430" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">32/50</text>
+<rect x="826" y="436" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="436" width="5.980" height="11" rx="2" fill="#087962"/>
+<text x="1137" y="447" text-anchor="start" font-size="16" font-weight="700" fill="#087962">1/50</text>
+<text x="618" y="489" text-anchor="start" font-size="18" font-weight="700" fill="#172c43">Missing downloads</text>
+<rect x="826" y="469" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<rect x="826" y="469" width="137.540" height="11" rx="2" fill="#8d4a9b"/>
+<text x="1137" y="480" text-anchor="start" font-size="16" font-weight="700" fill="#8d4a9b">23/50</text>
+<rect x="826" y="486" width="299.000" height="11" rx="2" fill="#e4eaf0"/>
+<text x="1137" y="497" text-anchor="start" font-size="16" font-weight="700" fill="#087962">0/50</text>
+<text x="618" y="348" text-anchor="start" font-size="19" font-weight="700" fill="#50657a">Online tasks only</text>
+<rect x="26" y="515" width="1188.000" height="1" rx="0" fill="#e4eaf0"/>
+<text x="26" y="551" text-anchor="start" font-size="18" font-weight="400" fill="#50657a">Partial results are diagnostic only. Missing grader logs are excluded from method counts. Trial outcomes can overlap.</text>
+</svg>

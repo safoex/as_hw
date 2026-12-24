@@ -1,0 +1,5 @@
+US/Eastern
+Asia/Dubai
+Europe/Kiev
+Pacific/Chatham
+Atlantic/Atlantis

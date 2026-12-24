@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="696" viewBox="0 0 1240 696" role="img" aria-labelledby="title description">
+<title id="title">Mean usage per scored trial</title><desc id="description">Side calls are included. Input bars separate uncached and cached tokens. Output, agent time and reported costs have independent scales.</desc>
+<style>text {font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0" y="0" width="1240.000" height="696" rx="0" fill="#ffffff"/>
+<text x="26" y="42" text-anchor="start" font-size="30" font-weight="700" fill="#172c43">Mean usage per scored trial</text>
+<rect x="773" y="24" width="21.000" height="12" rx="2" fill="#355c96"/>
+<text x="803" y="37" text-anchor="start" font-size="18" font-weight="400" fill="#50657a">Uncached input</text>
+<rect x="989" y="24" width="21.000" height="12" rx="2" fill="#087962"/>
+<text x="1019" y="37" text-anchor="start" font-size="18" font-weight="400" fill="#50657a">Cached input</text>
+<rect x="26" y="64" width="1188.000" height="1" rx="0" fill="#e4eaf0"/>
+<text x="26" y="98" text-anchor="start" font-size="17" font-weight="700" fill="#50657a">Exp.</text>
+<text x="84" y="98" text-anchor="start" font-size="17" font-weight="700" fill="#50657a">Agent</text>
+<text x="233" y="98" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Input tokens</text>
+<text x="582" y="98" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Output tokens</text>
+<text x="812" y="98" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Agent time</text>
+<text x="1017" y="98" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Reported cost</text>
+<text x="50" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">0</text>
+<text x="84" y="143" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Baseline</text>
+<rect x="233" y="147" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="147" width="294.788" height="8" rx="0" fill="#355c96"/>
+<rect x="263.2276741354429" y="147" width="264.560" height="8" rx="0" fill="#087962"/>
+<text x="545" y="137" text-anchor="end" font-size="17" font-weight="400" fill="#087962">425.6k cached</text>
+<text x="233" y="137" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">474.2k</text>
+<rect x="582" y="147" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="147" width="155.498" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="137" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">9.1k</text>
+<rect x="812" y="147" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="147" width="127.894" height="8" rx="0" fill="#477188"/>
+<text x="812" y="137" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">245.8 s</text>
+<rect x="1017" y="147" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="147" width="169.821" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="137" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0074</text>
+<rect x="16" y="166" width="1208.000" height="53" rx="0" fill="#f8fafc"/>
+<text x="50" y="196" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">1</text>
+<text x="84" y="196" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Discovery</text>
+<rect x="233" y="200" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="200" width="161.337" height="8" rx="0" fill="#355c96"/>
+<rect x="260.4937603581044" y="200" width="133.844" height="8" rx="0" fill="#087962"/>
+<text x="545" y="190" text-anchor="end" font-size="17" font-weight="400" fill="#087962">215.3k cached</text>
+<text x="233" y="190" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">259.6k</text>
+<rect x="582" y="200" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="200" width="130.071" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="190" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">7.6k</text>
+<rect x="812" y="200" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="200" width="109.390" height="8" rx="0" fill="#477188"/>
+<text x="812" y="190" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">210.3 s</text>
+<rect x="1017" y="200" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="200" width="112.503" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="190" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0049</text>
+<text x="50" y="249" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">2</text>
+<text x="84" y="249" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Compaction</text>
+<rect x="233" y="253" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="253" width="229.141" height="8" rx="0" fill="#355c96"/>
+<rect x="297.2594678938983" y="253" width="164.882" height="8" rx="0" fill="#087962"/>
+<text x="545" y="243" text-anchor="end" font-size="17" font-weight="400" fill="#087962">265.3k cached</text>
+<text x="233" y="243" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">368.6k</text>
+<rect x="582" y="253" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="253" width="131.037" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="243" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">7.6k</text>
+<rect x="812" y="253" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="253" width="126.055" height="8" rx="0" fill="#477188"/>
+<text x="812" y="243" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">242.3 s</text>
+<rect x="1017" y="253" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="253" width="156.778" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="243" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0069</text>
+<rect x="16" y="272" width="1208.000" height="53" rx="0" fill="#f8fafc"/>
+<text x="50" y="302" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">3</text>
+<text x="84" y="302" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">A + B</text>
+<rect x="233" y="306" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="306" width="125.680" height="8" rx="0" fill="#355c96"/>
+<rect x="270.2994118623873" y="306" width="88.380" height="8" rx="0" fill="#087962"/>
+<text x="545" y="296" text-anchor="end" font-size="17" font-weight="400" fill="#087962">142.2k cached</text>
+<text x="233" y="296" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">202.2k</text>
+<rect x="582" y="306" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="306" width="184.379" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="296" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">10.8k</text>
+<rect x="812" y="306" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="306" width="129.140" height="8" rx="0" fill="#477188"/>
+<text x="812" y="296" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">248.2 s</text>
+<rect x="1017" y="306" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="306" width="106.088" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="296" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0046</text>
+<text x="50" y="355" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">4</text>
+<text x="84" y="355" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Fixed rules</text>
+<rect x="233" y="359" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="359" width="312.000" height="8" rx="0" fill="#355c96"/>
+<rect x="271.83090582914787" y="359" width="273.169" height="8" rx="0" fill="#087962"/>
+<text x="545" y="349" text-anchor="end" font-size="17" font-weight="400" fill="#087962">439.5k cached</text>
+<text x="233" y="349" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">501.9k</text>
+<rect x="582" y="359" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="359" width="190.000" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="349" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">11.1k</text>
+<rect x="812" y="359" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="359" width="151.450" height="8" rx="0" fill="#477188"/>
+<text x="812" y="349" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">291.1 s</text>
+<rect x="1017" y="359" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="359" width="192.000" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="349" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0084</text>
+<rect x="16" y="378" width="1208.000" height="53" rx="0" fill="#f8fafc"/>
+<text x="50" y="408" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">5</text>
+<text x="84" y="408" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">A + B + C</text>
+<rect x="233" y="412" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="412" width="138.524" height="8" rx="0" fill="#355c96"/>
+<rect x="264.2075306637744" y="412" width="107.317" height="8" rx="0" fill="#087962"/>
+<text x="545" y="402" text-anchor="end" font-size="17" font-weight="400" fill="#087962">172.6k cached</text>
+<text x="233" y="402" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">222.9k</text>
+<rect x="582" y="412" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="412" width="144.215" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="402" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">8.4k</text>
+<rect x="812" y="412" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="412" width="119.281" height="8" rx="0" fill="#477188"/>
+<text x="812" y="402" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">229.3 s</text>
+<rect x="1017" y="412" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="412" width="106.790" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="402" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0047</text>
+<text x="50" y="461" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">6</text>
+<text x="84" y="461" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Classifier</text>
+<rect x="233" y="465" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="465" width="264.723" height="8" rx="0" fill="#355c96"/>
+<rect x="289.27957500604913" y="465" width="208.443" height="8" rx="0" fill="#087962"/>
+<text x="545" y="455" text-anchor="end" font-size="17" font-weight="400" fill="#087962">335.3k cached</text>
+<text x="233" y="455" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">425.9k</text>
+<rect x="582" y="465" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="465" width="120.153" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="455" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">7.0k</text>
+<rect x="812" y="465" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="465" width="133.646" height="8" rx="0" fill="#477188"/>
+<text x="812" y="455" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">256.9 s</text>
+<rect x="1017" y="465" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="465" width="168.017" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="455" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0074</text>
+<rect x="16" y="484" width="1208.000" height="53" rx="0" fill="#f8fafc"/>
+<text x="50" y="514" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">7D</text>
+<text x="84" y="514" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">A + B + D</text>
+<rect x="233" y="518" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="518" width="170.182" height="8" rx="0" fill="#355c96"/>
+<rect x="292.14206639805786" y="518" width="111.040" height="8" rx="0" fill="#087962"/>
+<text x="545" y="508" text-anchor="end" font-size="17" font-weight="400" fill="#087962">178.6k cached</text>
+<text x="233" y="508" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">273.8k</text>
+<rect x="582" y="518" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="518" width="139.997" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="508" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">8.2k</text>
+<rect x="812" y="518" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="518" width="139.518" height="8" rx="0" fill="#477188"/>
+<text x="812" y="508" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">268.2 s</text>
+<rect x="1017" y="518" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="518" width="138.627" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="508" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0061</text>
+<text x="50" y="567" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">7E</text>
+<text x="84" y="567" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">Fold output</text>
+<rect x="233" y="571" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="571" width="276.251" height="8" rx="0" fill="#355c96"/>
+<rect x="289.120010714602" y="571" width="220.131" height="8" rx="0" fill="#087962"/>
+<text x="545" y="561" text-anchor="end" font-size="17" font-weight="400" fill="#087962">354.1k cached</text>
+<text x="233" y="561" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">444.4k</text>
+<rect x="582" y="571" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="571" width="181.819" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="561" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">10.6k</text>
+<rect x="812" y="571" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="571" width="166.000" height="8" rx="0" fill="#477188"/>
+<text x="812" y="561" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">319.1 s</text>
+<rect x="1017" y="571" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="571" width="190.073" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="561" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0083</text>
+<rect x="16" y="590" width="1208.000" height="53" rx="0" fill="#f8fafc"/>
+<text x="50" y="620" text-anchor="middle" font-size="17" font-weight="700" fill="#50657a">8</text>
+<text x="84" y="620" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">A + B + E</text>
+<rect x="233" y="624" width="312.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="233" y="624" width="172.315" height="8" rx="0" fill="#355c96"/>
+<rect x="283.5414143374245" y="624" width="121.774" height="8" rx="0" fill="#087962"/>
+<text x="545" y="614" text-anchor="end" font-size="17" font-weight="400" fill="#087962">195.9k cached</text>
+<text x="233" y="614" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">277.2k</text>
+<rect x="582" y="624" width="190.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="582" y="624" width="140.897" height="8" rx="0" fill="#7054ad"/>
+<text x="582" y="614" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">8.2k</text>
+<rect x="812" y="624" width="166.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="812" y="624" width="145.564" height="8" rx="0" fill="#477188"/>
+<text x="812" y="614" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">279.8 s</text>
+<rect x="1017" y="624" width="192.000" height="8" rx="0" fill="#e4eaf0"/>
+<rect x="1017" y="624" width="143.909" height="8" rx="0" fill="#aa5a1f"/>
+<text x="1017" y="614" text-anchor="start" font-size="19" font-weight="700" fill="#172c43">$0.0063</text>
+<text x="26" y="679" text-anchor="start" font-size="17" font-weight="400" fill="#50657a">Each column starts at zero and has its own scale. Input includes cache hits. Side requests count once.</text>
+</svg>

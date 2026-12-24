@@ -1,0 +1,13 @@
+[
+  {
+    "doc":{"todos":["milk"]},
+    "patch":[{"op":"add","path":"/todos/-","value":"tea"}],
+    "expected":{"todos":["milk","tea"]}
+  },
+  {
+    "doc":{"available":false},
+    "patch":[{"op":"test","path":"/available","value":0}],
+    "error":"Boolean and number are different types"
+  },
+  {"disabled":true,"comment":"reserved for a later case"}
+]

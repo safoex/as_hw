@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent benchmark</title>
+<style>
+:root {color-scheme:light dark; --quiet:color-mix(in srgb,CanvasText 66%,Canvas); --line:color-mix(in srgb,CanvasText 14%,Canvas); --accent:light-dark(#116d62,#68d6c6)}
+* {box-sizing:border-box}
+body {font:15px/1.5 system-ui,sans-serif; font-variant-numeric:tabular-nums; background:Canvas; color:CanvasText; margin:0}
+main {max-width:1080px; margin:auto; padding:clamp(16px,4vw,48px)}
+header, .row {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(25px,4vw,36px); font-weight:650; letter-spacing:-.04em}
+h2 {font-size:18px; font-weight:600; margin-top:32px}
+p,small {color:var(--quiet); font-size:13px}
+select {padding:8px; border-radius:6px; border:1px solid var(--line); font:inherit}
+#progress {margin:28px 0}
+#bar {height:7px; background:var(--line); margin-top:10px; border-radius:4px; overflow:hidden}
+#fill {height:100%; background:var(--accent)}
+.table {overflow-x:auto; margin:10px 0}
+table {border-collapse:collapse; width:100%; white-space:nowrap; font-size:14px}
+th,td {padding:11px 8px; text-align:right; border-bottom:1px solid var(--line)}
+th:first-child,td:first-child {padding-left:0; text-align:left; font-weight:550; position:sticky; left:0; background:Canvas}
+th {font-size:13px; font-weight:500; color:var(--quiet)}
+strong {color:var(--accent); font-weight:600}
+footer {margin-top:32px; border-top:1px solid var(--line); padding-top:14px}
+</style>
+<main>
+<header>
+<div><p id="scope">OpenRouter</p><h1>Agent benchmark</h1></div>
+<label>Model <select id="models"></select></label>
+</header>
+<section id="progress" aria-live="polite">
+<div class="row"><b id="completion"></b><span id="cost"></span></div>
+<div id="bar"><div id="fill"></div></div>
+</section>
+<h2>Outcomes by agent</h2>
+<p>Progress includes recorded errors. Pass rates use scored trials only.</p>
+<div class="table" id="outcomes"></div>
+<h2>Usage per scored trial</h2>
+<p>Mean input includes cache hits. First prompt includes tool schemas and the task.</p>
+<div class="table" id="tokens"></div>
+<h2>Matched trials against baseline</h2>
+<p>Pairs share a model, task and repeat. A win means the variant alone passed. Deltas are variant minus baseline.</p>
+<div class="table" id="pairs"></div>
+<h2>Stopping conditions and tool use</h2>
+<p>Counts over scored trials. A trial that hit a limit may still pass its tests.</p>
+<div class="table" id="limits"></div>
+<section id="policy-section" hidden>
+<h2>Tool policy totals</h2>
+<p>Retries and checks cover scored trials. Classifier input, cache hits, output and cost are included in overall usage.</p>
+<div class="table" id="policies"></div>
+</section>
+<section id="fold-section" hidden>
+<h2>Tool output folding</h2>
+<p>Character counts compare original and compact tool results over scored trials. Overall usage already includes folding requests.</p>
+<div class="table" id="folds"></div>
+</section>
+<footer><p id="updated"></p><p>Spend includes logged model costs from incomplete trials and retries. Missing values are shown as —.</p></footer>
+</main>
+<script>
+const data = /*DATA*/;
+const el = id => document.getElementById(id);
+el("scope").textContent=data.scope || "OpenRouter";
+const policies = {policy:"C · Fixed rules",abc:"A + B + C",classified:"D · Model classifier",abd:"A + B + D"};
+const folds = {fold:"E · Output folding",abe:"A + B + E"};
+const names = {baseline:"Base",discovery:"A · Discovery",compaction:"B · Compaction",combined:"A + B",...policies,...folds};
+const format = (v,places=0) => v == null ? "—" : v.toLocaleString("en-US",{minimumFractionDigits:places,maximumFractionDigits:places});
+function table(id,headers,rows) {
+  const tbl=document.createElement("table");
+  const heading=tbl.createTHead().insertRow();
+  for(const name of headers) {
+    const th=document.createElement("th");
+    th.textContent=name;
+    heading.append(th);
+  }
+  const body=tbl.createTBody();
+  for(const values of rows) {
+    const tr=body.insertRow();
+    for(const text of values) tr.insertCell().textContent=text;
+  }
+  el(id).replaceChildren(tbl);
+}
+const select=el("models");
+for(const model of new Set(data.rows.map(r=>r.model))) select.add(new Option(model==="all"?"All models":model,model));
+const chosen=decodeURIComponent(location.hash.slice(1));
+if([...select.options].some(o=>o.value===chosen)) select.value=chosen;
+function draw() {
+  const rows=data.rows.filter(r=>r.model===select.value);
+  const sum=key=>rows.reduce((n,r)=>n+(r[key]||0),0);
+  el("completion").textContent=sum("recorded")+" / "+sum("planned")+" recorded";
+  el("fill").style.width=(100*sum("recorded")/Math.max(1,sum("planned")))+"%";
+  el("cost").textContent="$"+format(sum("known_attempt_cost_usd"),3)+" logged";
+  const label=r=>names[r.variant];
+  table("outcomes",["Agent","Done / plan","Pass / scored","Pass rate","Failed","Errors","In flight"],
+    rows.map(r=>[label(r),r.recorded+" / "+format(r.planned),r.passed+" / "+r.scored,r.pass_pct==null?"—":format(r.pass_pct,1)+"%",r.failed,r.errors,r.open_attempts]));
+  table("tokens",["Agent","First prompt","Input","Cached","Output","Seconds","USD"],
+    rows.map(r=>[label(r),format(r.mean_first_input_tokens),format(r.mean_input_tokens),format(r.mean_cache_tokens),format(r.mean_output_tokens),format(r.mean_agent_s,1),format(r.mean_cost_usd,4)]));
+  const delta=(r,key,p=0)=>{
+    const a=r["baseline_mean_"+key],b=r["matched_mean_"+key];
+    return a==null||b==null?"—":(b>a?"+":"")+format(b-a,p);
+  };
+  table("pairs",["Agent","Pairs","Passes","Wins","Losses","Δ Input","Δ Seconds","Δ USD"],
+    rows.filter(r=>r.variant!=="baseline").map(r=>[label(r),r.matched_jobs,r.baseline_passed+" → "+r.matched_passed,r.wins,r.losses,delta(r,"input_tokens"),delta(r,"agent_s",1),delta(r,"cost_usd",4)]));
+  table("limits",["Agent","Output limit","Time limit","Tool lookups","Compactions"],
+    rows.map(r=>[label(r),r.length_stops,r.timeouts,format(r.discovery_calls),format(r.compactions)]));
+  const toolRows=rows.filter(r=>r.variant in policies);
+  el("policy-section").hidden=!toolRows.length;
+  table("policies",["Agent","Retries","Checks","Classifier calls","Input","Cached","Output","USD"],
+    toolRows.map(r=>[label(r),format(r.retries),format(r.checks),format(r.classifier_calls),
+      format(r.classifier_input_tokens),format(r.classifier_cache_tokens),format(r.classifier_output_tokens),
+      format(r.classifier_cost_usd,6)]));
+  const foldRows=rows.filter(r=>r.variant in folds);
+  el("fold-section").hidden=!foldRows.length;
+  table("folds",["Agent","Tools","Fallbacks","Original chars","Compact chars","Fold calls","Input","Cached","Output","USD"],
+    foldRows.map(r=>[label(r),format(r.fold_tools),format(r.fold_fallbacks),format(r.original_chars),
+      format(r.compact_chars),format(r.fold_calls),format(r.fold_input_tokens),format(r.fold_cache_tokens),
+      format(r.fold_output_tokens),format(r.fold_cost_usd,6)]));
+}
+select.addEventListener("change",()=>{ location.replace("#"+encodeURIComponent(select.value)); draw(); });
+draw();
+el("updated").textContent="Updated "+new Date(data.updated).toLocaleString()+(data.seconds?" · Refreshes every "+data.seconds+" seconds":"");
+if(data.seconds) setTimeout(()=>location.reload(), data.seconds*1000);
+</script>
+</html>

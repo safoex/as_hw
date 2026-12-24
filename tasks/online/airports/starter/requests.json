@@ -1,0 +1,6 @@
+[
+  {"from":"SFO","to":"ATL","max_legs":1},
+  {"from":"SEA","to":"ABE","max_legs":2,"avoid":["ORD"]},
+  {"from":"ANC","to":"BTV","max_legs":3},
+  {"from":"00M","to":"ATL","max_legs":4}
+]

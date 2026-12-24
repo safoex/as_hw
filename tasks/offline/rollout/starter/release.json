@@ -1,0 +1,12 @@
+{
+  "workers": 3,
+  "jobs": {
+    "deploy": {"needs": ["pack", "lint", "migrate"], "duration": 3, "locks": ["prod"]},
+    "pack": {"duration": 4, "needs": ["build"], "locks": ["artifacts"]},
+    "build": {"duration": 5, "locks": ["artifacts"]},
+    "lint": {"duration": 2},
+    "migrate": {"duration": 2, "needs": ["backup"], "locks": ["prod", "db"]},
+    "backup": {"duration": 3, "locks": ["db"]},
+    "archive": {"duration": 1, "locks": ["artifacts"]}
+  }
+}

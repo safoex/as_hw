@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if [ "${1:-}" = free ]; then
+    shift
+    exec uv run --managed-python python -u -m bench.free "$@"
+fi
+if [ "${1:-}" = paid ]; then
+    shift
+    exec uv run --managed-python python -u -m bench.paid "$@"
+fi
+exec uv run --managed-python python -m bench "$@"
