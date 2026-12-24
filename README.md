@@ -2,6 +2,9 @@
 
 The [minimal agent](bench/base.py) sends chat completions directly to OpenRouter. By default it loads [SKILLS.md](SKILLS.md) and keeps `bash` for editing, execution and fallback. The [paid benchmark report](REPORT.md) compares ten variants on two NVIDIA models. Earlier experiments have separate outputs.
 
+Session where I worked: [https://chatgpt.com/s/cx_6b2d1c6186d0819188bbf6c4c8b0b891](https://chatgpt.com/s/cx_6b2d1c6186d0819188bbf6c4c8b0b891)
+I rarely use AGENTS.md - models are evolving too quick. Only for bigger projects with certain rules or to exclude discovered model tricks e.g. "code content read in tests with AST to discover some path"   
+
 ## Start here
 
 Use `uv` for the pinned Python 3.12 interpreter. The harness and tasks use the Python standard library. On macOS the harness uses `sandbox-exec`. On Linux it uses Docker, so first run `docker pull python:3.12.11-slim`.
