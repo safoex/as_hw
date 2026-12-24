@@ -173,10 +173,10 @@ class Sandbox:
                  "tools = runpy.run_path(sys.argv[1])['TOOLS']; "
                  "print(json.dumps(tools[sys.argv[2]](**json.loads(sys.argv[3]))))")
         commands = ["set -e"]
+        # A failed shell redirect can leave an empty or corrupt source. Have the
+        # isolated child verify the contents against the pinned download first.
         for source in self.sources:
-            # A failed download must not leave a zero-byte file in the workspace.
-            commands.append(f'if [ ! -e {source} ]; then tmp=$(mktemp ./.source.XXXXXXXX); '
-                            f'fetch {source} > "$tmp"; mv "$tmp" {source}; fi')
+            commands.append(shlex.join(["python", "-IB", str(path.parent / "fetch"), "--ensure", source]))
         commands.append(shlex.join(["python", "-IB", "-c", probe, str(path), name, json.dumps(args)]))
         code, out, err = self.execute("\n".join(commands), min(remaining, 55 if self.sources else 10))
         if code:

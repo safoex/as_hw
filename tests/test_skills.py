@@ -43,6 +43,20 @@ class CatalogTests(unittest.TestCase):
                 self.assertIn(name, runner.prompt_for(task, self.box(task.name)))
                 self.assertNotIn(name, runner.prompt_for(task))
 
+    def test_network_and_invocation_instructions_are_preserved(self):
+        for task in self.tasks.values():
+            prompt = runner.prompt_for(task, self.box(task.name))
+            self.assertIn("Direct networking is disabled", prompt)
+            self.assertIn("tool interface with JSON arguments", prompt)
+            self.assertIn("not shell commands or Python imports", prompt)
+            if task.parent.name == "online":
+                self.assertIn("First call the native tool", prompt)
+                self.assertIn("fetch --ensure NAME", prompt)
+                self.assertIn("curl, wget and urllib", prompt)
+            else:
+                self.assertIn("No internet access", prompt)
+                self.assertNotIn("fetch --ensure", prompt)
+
     def test_invalid_templates_fail_early(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "SKILLS.md"

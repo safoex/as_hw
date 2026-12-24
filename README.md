@@ -17,7 +17,8 @@ These commands make no model calls. `verify` downloads the live resources, runs 
 
 Supply `OPENROUTER_API_KEY` in the environment or a local `.env`. Alternatively, pass `--key-file path/to/.env` or put the path to an existing dotenv file in `.key-file`. Both local files are ignored by Git. The harness reads only the named key and never sources shell code from these files.
 
-## Paid benchmark
+<details>
+<summary><strong>Paid benchmark</strong></summary>
 
 The [launcher](bench/paid.py) runs **2 models × 10 agents × 10 tasks, once each, for 200 trials**. The first 30 jobs put three independent workspaces on each variant. Within each set of 20 jobs, every model sees every task once and uses every agent once. With a 330-second agent budget, seven full waves take 38½ minutes plus startup, grading and any request overruns.
 
@@ -36,6 +37,22 @@ The first command is local. The second starts or resumes the paid run, including
 Both use `reasoning.enabled=false` on all requests, including classification and folding. Nano Omni only had a [free route](https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free) when the experiment was set up. Lightning replaces it for **every** paid variant. The guard stops new requests on authorization or billing failures, missing cost, changed model ID, repeated trial errors or when reported session costs reach the starting balance less $0.07 per worker. The reserve allows for concurrent requests. Other clients can spend from the account independently.
 
 The [dashboard](results/once/comparison.html), [CSV](results/once/comparison.csv) and [Markdown](results/once/comparison.md) update during the run. Each variant has a plan, per-trial traces, and a result JSON after each grade. Per-variant `runs.csv` and `summary.json` are written when the pool finishes or pauses. Afterward, rebuild the comparison locally with `uv run --managed-python python -m bench.compare --results results/once`. The previous three-repeat run remains separate in `results/paid/`.
+
+### Lightning follow-up
+
+The original measured implementation is preserved in [49734fc](https://github.com/safoex/as_hw/tree/49734fc). Revised trials live under `results/lightning-rerun/` so their changed prompts and execution rules cannot overwrite the original data. Both agents get two repeats on each of ten tasks, with reasoning disabled and the original 330-second limit.
+
+```sh
+./benchmark paid --lightning-rerun --plan
+./benchmark paid --lightning-rerun --workers 40
+uv run --no-project --python 3.12 --with resvg-py==0.6.0 python -m bench.lightning_study --png
+```
+
+Only the second command makes model calls. To regenerate the [comparison](report/lightning-rerun/summary.csv) from the two published archives, run just the last command with `--from-archive`. This uses the same Lightning task and variant IDs in each archive. The reference has one trial per cell and the revision has two. The comparison keeps each trial once.
+
+The revised prompt names the native function, shows its JSON arguments and states the network limits before the task. Online inspectors now check local files against the pinned source bytes. `fetch --ensure NAME` restores missing, empty or corrupt regular files atomically. Ordinary `fetch NAME` still writes to stdout. Only exact URLs in the task manifest work as aliases. Arbitrary URLs remain disabled.
+
+After three identical cycles of one to four turns with unchanged tool results, the harness warns the model and blocks further calls from that cycle until a different action is taken. Four consecutive blocked turns end the trial with status `loop`. Grading still runs. This detects repeating outputs, including writes that already executed three times, and cannot guarantee that the underlying state stayed unchanged.
 
 ### Save or audit the one-pass experiment
 
@@ -62,7 +79,37 @@ The `reported_*` columns sum available usage. An unmetered side request can make
 
 The [discovery breakdown](report/discovery.csv) compares A with Base and A+B with B. Given original prompt size `p`, compact size `q` and turn counts `m` and `n`, the change in total input equals `m × (q − p)` plus `q × (n − m)` plus the change in tokens above each first prompt across all turns. These three quantities describe prompt size, turn count and later conversation growth. They are an accounting identity. A single trial cannot establish what caused a change in behavior.
 
-## Free benchmark
+### Original three-model experiment
+
+The [paid model list](models.json) contains DeepSeek V4.1 Flash 1214, Qwen3.8 27B and Qwen3.5 9B. Each line starts one paid batch of 90 trials, 360 in total. Use separate terminals for concurrent execution, up to 16 simultaneous jobs with four workers per batch.
+
+```sh
+./benchmark run --batch baseline --agent base --workers 4
+./benchmark run --batch discovery --agent discovery --workers 4
+./benchmark run --batch compaction --agent compaction --workers 4
+./benchmark run --batch combined --agent combined --workers 4
+```
+
+Rerunning a batch skips recorded trials. Add `--retry-errors` to retry infrastructure or API errors only. Each attempt keeps its own trace. A changed plan, agent, harness or task needs a fresh batch name. By default an unavailable model blocks launch before any completions. Add `--skip-unavailable` to leave unavailable jobs pending. To try the original one-tool control, use `./benchmark run --agent base --bash-only --batch original`.
+
+### Compare results
+
+Use `uv run --managed-python python -m bench.compare --results results/free` to rebuild the free dashboard after a run. The commands below target the original paid batches.
+
+```sh
+uv run --managed-python python -m bench.compare
+uv run --managed-python python -m bench.compare --watch 30
+./benchmark report --batch baseline
+```
+
+The first command reads all four batches and regenerates `results/comparison.html`, `results/comparison.md` and `results/comparison.csv`, including during a run. The HTML report has a model selector and shows stopping conditions, token usage, time, success, lookups, compactions and reported cost. The watch command refreshes the files every 30 seconds until all four batches have recorded all jobs. The last command refreshes one batch's CSV and summary. All three commands are local.
+
+Use the paired rows to compare identical model/task/repeat selections. A win is a failure on the baseline and a pass on the variant. A loss is the reverse. Comparison means use scored attempts only. Per-batch token totals include errored attempts when known. The comparison's logged cost includes prior attempts and work in progress. A provider timeout can leave some spend unreported.
+
+</details>
+
+<details>
+<summary><strong>Free benchmark</strong></summary>
 
 Run **2 models × 4 agent variants × 10 tasks × 3 repeats = 240 trials**. Each model sees the same tasks and grading rules. The [free launcher](bench/free.py) uses these fixed OpenRouter IDs and requests `reasoning.enabled=false` on every turn.
 
@@ -81,6 +128,8 @@ The first command is local. The second runs or resumes all four variants under `
 Four workers interleave agents and models within each task and repeat. Requests start at least 3.2 seconds apart across all workers, including retries. The runner reads the [account's daily allowance](https://openrouter.ai/docs/api_reference/limits) before each session, counts every attempted request and reserves the final 40 for workers already running. A trial normally needs multiple requests. With `--wait-for-reset`, the process sleeps until 00:01 UTC at the daily limit and checks the account and models again. Omit that flag to exit at the limit. Persistent provider errors can pause one model. Rerunning skips scored jobs, retries errors in fresh sandboxes and preserves each attempt's trace.
 
 Open [the live dashboard](results/free/comparison.html) while running. The summary [CSV](results/free/comparison.csv) and [Markdown](results/free/comparison.md) refresh alongside it. Each variant also writes `runs.csv` and `summary.json` when workers finish or pause. Dashboard seconds include throttling. Per-trial `pacing_s` counts local rate-limit and retry waits, `active_s` subtracts those waits from `agent_s`, and `request_attempts` includes retries. The same 900-second elapsed limit applies to all variants.
+
+</details>
 
 ## Tool catalog
 
@@ -117,11 +166,14 @@ The model, suite, task and repeat identify a pair across batches. The order seed
 | [E · Fold tool output](bench/fold.py) | Entire catalog | Verbatim | Select and verify excerpts |
 | A + B + E | Compact index | Condensed | Select and verify excerpts |
 
-### Discovery
+<details>
+<summary><strong>How variants A–E work</strong></summary>
+
+### A · Discovery
 
 The host parses the catalog to register the typed functions. The model receives their names, parameter schemas, one-sentence descriptions and inclusive line ranges. It can call a familiar function directly. Calling `get_tool_info` with `{"name":"npm_release"}` or with the advertised `first_line` and `last_line` returns the complete section from the heading through the closing JSON fence. Arbitrary ranges and disabled tools are rejected. The full guide stays out of the model's starting context in A and A + B.
 
-### Compaction
+### B · Compaction
 
 The system message, task and schemas stay fixed. A step comprises one assistant message and **all** of its tool replies. After a step, the policy uses the last reported prompt size plus an estimate of the new exchange (3.5 serialized UTF-8 bytes per token). When no metering is available it estimates the entire request.
 
@@ -153,32 +205,7 @@ The first request selects relevant ranges. A second request reviews the selectio
 
 The trace records both side requests as `fold` events and the final reply as `fold_result`. Separate fields track short outputs, successful selections, fallbacks and character counts. The main totals include the side requests once. Character reduction alone does not measure total token savings.
 
-### Original three-model experiment
-
-The [paid model list](models.json) contains DeepSeek V4.1 Flash 1214, Qwen3.8 27B and Qwen3.5 9B. Each line starts one paid batch of 90 trials, 360 in total. Use separate terminals for concurrent execution, up to 16 simultaneous jobs with four workers per batch.
-
-```sh
-./benchmark run --batch baseline --agent base --workers 4
-./benchmark run --batch discovery --agent discovery --workers 4
-./benchmark run --batch compaction --agent compaction --workers 4
-./benchmark run --batch combined --agent combined --workers 4
-```
-
-Rerunning a batch skips recorded trials. Add `--retry-errors` to retry infrastructure or API errors only. Each attempt keeps its own trace. A changed plan, agent, harness or task needs a fresh batch name. By default an unavailable model blocks launch before any completions. Add `--skip-unavailable` to leave unavailable jobs pending. To try the original one-tool control, use `./benchmark run --agent base --bash-only --batch original`.
-
-### Compare results
-
-Use `uv run --managed-python python -m bench.compare --results results/free` to rebuild the free dashboard after a run. The commands below target the original paid batches.
-
-```sh
-uv run --managed-python python -m bench.compare
-uv run --managed-python python -m bench.compare --watch 30
-./benchmark report --batch baseline
-```
-
-The first command reads all four batches and regenerates `results/comparison.html`, `results/comparison.md` and `results/comparison.csv`, including during a run. The HTML report has a model selector and shows stopping conditions, token usage, time, success, lookups, compactions and reported cost. The watch command refreshes the files every 30 seconds until all four batches have recorded all jobs. The last command refreshes one batch's CSV and summary. All three commands are local.
-
-Use the paired rows to compare identical model/task/repeat selections. A win is a failure on the baseline and a pass on the variant. A loss is the reverse. Comparison means use scored attempts only. Per-batch token totals include errored attempts when known. The comparison's logged cost includes prior attempts and work in progress. A provider timeout can leave some spend unreported.
+</details>
 
 ## Tasks
 
@@ -210,3 +237,11 @@ Under `results/<batch>/` the harness writes the plan, per-trial JSONL traces and
 - `input_tokens` includes `cache_tokens`. The difference is also saved as `uncached_input_tokens`. `output_tokens` includes reported reasoning. Neither subset should be added a second time. Missing counts remain unknown in totals. Each assistant event records the returned model ID, provider and available usage, including cost in USD.
 - `agent_s` measures elapsed time in the loop including API calls, retries, tools and downloads. `wall_s` includes setup, cleanup and grading. Summing parallel trial times gives total worker time. The report averages agent time over scored trials.
 - `tool_calls` counts all requested calls, including bash. `commands` counts executed bash calls. `tool_errors` counts failed skill dispatches, including disabled functions. Traces record arguments, results and elapsed seconds for those tools. JSON summaries include invocation counts by name and mean first-request input tokens.
+
+## Brief report
+
+**Super VL 120B solved 32/100 trials. Lightning 30B solved 0/100.** Across both models, compaction (B) and discovery plus compaction (A+B) tied at 5/20, up from 2/20 for Base. A+B used 57% fewer input tokens and cost 38% less per trial than Base. Discovery alone (A) was fastest at 210 seconds on average.
+
+In the 40-trial Lightning follow-up, all 20 online runs obtained their inputs. Individual test passes rose from 21% to 32% across Base and A+B, but no trial passed every check.
+
+[Read the full report with plots, trace findings and the Lightning follow-up](REPORT.md).

@@ -103,23 +103,33 @@ def make_plan(args, selected, catalog=None):
 
 
 def prompt_for(task, toolbox=None):
-    network = ("Use the fetch command for live internet access. Run fetch --list to see all available sources. "
-               "Download every listed file. Direct networking is disabled."
-               if task.parent.name == "online" else "No internet access.")
+    online = task.parent.name == "online"
+    network = ("Direct networking is disabled in bash and Python. curl, wget and urllib cannot download data. "
+               "Only the provided tools can access the network. In bash, use fetch --list for pinned names "
+               "and fetch --ensure NAME to save or repair a file. Use the filename, not a URL. "
+               "A bare fetch prints data to stdout. Always save binary data to disk."
+               if online else "No internet access. Direct networking is disabled. Work offline.")
+    instructions = ""
     extra = ""
     if toolbox is not None:
+        instructions = ("Call the provided functions directly using the tool interface with JSON arguments. "
+                        "They are not shell commands or Python imports. Use bash to edit and test files. "
+                        "Code in a text reply does not change the workspace.\n")
         spec = next(((name, s) for name, s in toolbox.specs.items() if s.get("task") == task.name), None)
         if spec:
             name, info = spec
-            extra = f"\nUse {name} with {json.dumps(info['example'])} to inspect this task. "
-            if task.parent.name == "online":
-                extra += "It also downloads missing source files. Use fetch in bash if needed. "
-                network = "Use the assigned source inspector or fetch in bash for the required downloads."
+            example = json.dumps(info['example'])
+            if online:
+                instructions += (f"First call the native tool {name} with {example}. It downloads the required "
+                                 "files into this workspace. Check the files before using fetch as a fallback.\n")
+            else:
+                instructions += f"Use the native tool {name} with {example} to check your implementation.\n"
         if (task / "tools.md").exists():
-            extra += (task / "tools.md").read_text()
-    return ("Work in the current directory. Each bash command starts there. "
-            "Python 3.12 and its standard library are available. " + network + "\n\n"
-            + (task / "prompt.md").read_text() + extra)
+            extra = "\n" + (task / "tools.md").read_text()
+    return (instructions + "Work in the current directory. Each bash command starts there. Use relative "
+            "paths for files. Python 3.12 and its standard library are available. " + network + "\n\n"
+            + (task / "prompt.md").read_text() + extra
+            + "\nWrite the solution in the workspace and run checks before your final reply.")
 
 
 def trial(job, task, agent, api_key, plan, dest):

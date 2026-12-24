@@ -81,3 +81,38 @@ On 24 December 2026, 30 isolated workers finished 200 paid trials in **31m 53s**
 Reported usage was **69.01M input**, including **54.49M cached**, and **1.77M output**. Side calls count once. Nine side requests lacked usage across eight trials, so totals may understate spend.
 
 [Summary](report/summary.csv) · [Trials](report/trials.csv) · [Paired changes](report/paired.csv) · [All 200 traces, plans and grades](report/traces.zip) · [Methods and reproduction](README.md#save-or-audit-the-one-pass-experiment) · [Ideas for the next run](HUMAN_NOTES.md)
+
+## Lightning follow-up
+
+**All 20 online trials obtained their inputs. Lightning still solved 0/40 trials.** On the same tasks and variants, the original run obtained inputs in 7/10 online trials and solved 0/20 overall. The share of individual tests passed rose from **21.0% to 32.2%**. The gain came from Base.
+
+We ran Lightning 30B twice on each of ten tasks with Base and A+B. The 40 isolated workers finished in **6m 27s** for a reported **$0.235**. The comparison uses the 20 matching trials from the original experiment. Both used Darkbloom with reasoning disabled, a 330-second agent budget and a 4,096-token response limit.
+
+![Individual tests passed by task and repeat for Lightning Base and A+B](report/lightning-rerun/comparison.png)
+
+### What changed
+
+- **Downloads.** An empty file left by a failed redirect could fool the original inspector. Inspectors now verify the pinned digest and restore missing or corrupt files atomically. The shell helper accepts both source names and exact URLs from the task manifest. Replaying the earlier Emoji failure now returns 25 matches instead of zero.
+- **Tool instructions.** The prompt names the task function, gives its JSON arguments and explains that the shell has no direct network access. Use of the assigned inspector rose from 3/10 to 18/20 online trials. First-turn use rose from 0/10 to 14/20.
+- **Loop detection.** After three identical cycles of calls and results, the harness warns the model, blocks further repeats and stops after four consecutive blocked turns. In an offline replay of the original 113 repeated Airports calls (A+B+E), the detector warned on turn 32 and stopped on turn 36.
+
+The only warning in the 40 live trials came on A+B Emoji, repeat 2. Lightning changed commands on the next turn and eventually timed out. No live calls were blocked. Different commands that keep reading the same file can still waste the budget.
+
+### What improved and what still failed
+
+Token counts, agent seconds and reported USD are means per trial. Input includes cached tokens. The first two numeric columns show totals.
+
+| Agent and run | Trials passed | Tests passed | Input | Cached | Output | Seconds | USD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base original | 0/10 | 8/62 | 837,927 | 767,462 | 11,846 | 223 | 0.01022 |
+| Base revised | 0/20 | 49/124 | 494,023 | 422,963 | 14,402 | 268 | 0.00703 |
+| A+B original | 0/10 | 18/62 | 348,641 | 250,573 | 17,026 | 282 | 0.00610 |
+| A+B revised | 0/20 | 29/118 | 286,267 | 211,046 | 11,248 | 233 | 0.00469 |
+
+**Base passed 39.5% of individual tests, up from 12.9%,** while taking 20% longer. **A+B fell from 29.0% to 24.6%** while taking 17% less time. Across both agents, mean input fell 34%, cost fell 28% and time barely changed. The Rollout grader timed out after 30 seconds in A+B repeat 2. That trial counts as a failure, with six unknown test outcomes excluded from the test rates.
+
+Five revised trials missed just one test. On Airports, both agents fetched the data and passed 4/5 checks in both repeats. In repeat 2, Base chose the wrong route on a tie, while A+B raised a `KeyError` on an unknown airport. In all, 18 trials ran out of time, 11 hit the response limit and 11 ended with a final answer. Tool dispatch matched the recorded requests in all 60 comparison trials.
+
+**Keep the download and prompt fixes.** The remaining failures include incorrect implementations and unfinished work. The next experiment should test whether reserving time for local checks helps Lightning finish. With several changes bundled, one original run per cell, two revised runs and concurrency increasing from 30 to 40, these results cannot isolate the effect of any single change.
+
+[Trial CSV](report/lightning-rerun/trials.csv) · [Summary CSV](report/lightning-rerun/summary.csv) · [Vector plot](report/lightning-rerun/comparison.svg) · [40 revised traces, plans and grades](report/lightning-rerun/traces.zip) · [Reproduction steps](README.md#lightning-follow-up)

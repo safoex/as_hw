@@ -36,6 +36,23 @@ class Experiment(unittest.TestCase):
         self.root = Path(tmp.name)
         self.model = paid.MODELS["lightning-30b"]
 
+    def test_isolated_lightning_repeats(self):
+        plans = paid.plans(lightning_rerun=True)
+        self.assertEqual(list(plans), ["baseline", "combined"])
+        rows = list(paid.pending(self.root, plans))
+        self.assertEqual(len(rows), 40)
+        self.assertEqual(len({dest for arm, job, dest in rows}), 40)
+        self.assertEqual({(arm, job["model_id"], job["task"], job["repeat"]) for arm, job, dest in rows},
+                         {(arm, self.model, task, repeat) for arm in plans
+                          for task in runner.tasks() for repeat in (1, 2)})
+        for plan in plans.values():
+            self.assertEqual(plan["timeout"], 330)
+            self.assertEqual(plan["reasoning"], {"enabled": False})
+        with patch.object(paid, "preflight") as preflight:
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(paid.main(["--lightning-rerun", "--plan"]), 0)
+            preflight.assert_not_called()
+
     def test_matrix_order_pairs_and_retry(self):
         plans = paid.plans()
         self.assertEqual(len(plans), 10)

@@ -61,7 +61,7 @@ def _portable_trace(data):
     return re.sub(rb"(?:/private)?/var/folders/[\w-]+/[\w-]+", b"/var/folders/user/temp", data)
 
 
-def _pack(zf, root, partial, portable):
+def _pack(zf, root, partial, portable, arms):
     files, variants = {}, {}
     totals = Counter()
     expected = None
@@ -80,7 +80,7 @@ def _pack(zf, root, partial, portable):
         _write(zf, name, data)
         return data
 
-    for arm in VARIANTS:
+    for arm in arms:
         folder = root / arm
         if folder.is_symlink():
             raise ValueError(f"Linked variant {arm}")
@@ -150,7 +150,7 @@ def verify(path, manifest):
                 raise ValueError(f"Archive verification failed for {name}")
 
 
-def create_archive(results, out, *, partial=False, portable=False):
+def create_archive(results, out, *, partial=False, portable=False, lightning_rerun=False):
     """Replace the target only after every archived member has been read back."""
     root, target = _path(results), _path(out)
     if target.is_relative_to(root) or target.suffix.lower() != ".zip":
@@ -161,7 +161,8 @@ def create_archive(results, out, *, partial=False, portable=False):
     try:
         with staging.open("w+b") as stream:
             with ZipFile(stream, "w") as zf:
-                manifest = _pack(zf, root, partial, portable)
+                arms = ("baseline", "combined") if lightning_rerun else VARIANTS
+                manifest = _pack(zf, root, partial, portable, arms)
             stream.flush()
             os.fsync(stream.fileno())
         verify(staging, manifest)

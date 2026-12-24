@@ -25,12 +25,14 @@ PRICES = {MODELS["lightning-30b"]: {"prompt": 0.02, "completion": 0.096, "reques
 VARIANTS = (*compare.BATCHES, *compare.POLICY_BATCHES, *compare.FOLD_BATCHES)
 
 
-def plans():
+def plans(lightning_rerun=False):
     selected = runner.tasks()
     result = {}
-    for arm in VARIANTS:
+    variants = ("baseline", "combined") if lightning_rerun else VARIANTS
+    for arm in variants:
         args = parse_args(["plan", "--agent", "base" if arm == "baseline" else arm,
-                           "--repeats", "1", "--timeout", str(TIMEOUT)])
+                           "--repeats", "2" if lightning_rerun else "1", "--timeout", str(TIMEOUT),
+                           *(["--models", "lightning-30b"] if lightning_rerun else [])])
         plan = runner.make_plan(args, selected, catalog=MODELS)
         plan.update(reasoning={"enabled": False}, max_price=PRICES,
                     paid_fingerprint=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
@@ -49,10 +51,11 @@ def pending(root, matrix):
             if path.exists() and json.loads(path.read_text())["status"] != "error":
                 continue
             group[arm, job["model"]] = (arm, job, dest)
-    for offset in range(len(VARIANTS)):
+    arms = tuple(matrix)
+    for offset in range(len(arms)):
         for i, group in enumerate(groups.values()):
             for j, model in enumerate(MODELS):
-                arm = VARIANTS[(offset + i + len(VARIANTS) // 2 * j) % len(VARIANTS)]
+                arm = arms[(offset + i + len(arms) // 2 * j) % len(arms)]
                 if (arm, model) in group:
                     yield group[arm, model]
 
@@ -95,7 +98,7 @@ class Transport:
         return response
 
 
-def preflight(key, workers):
+def preflight(key, workers, models=None):
     with tempfile.TemporaryDirectory() as work:
         sandbox = runner.Sandbox(work, next(iter(runner.tasks().values())))
         code, _, err = sandbox.execute(
@@ -104,7 +107,7 @@ def preflight(key, workers):
         if code:
             raise RuntimeError(f"Sandbox preflight failed ({code}): {err}")
     catalog = {m["id"]: m for m in openrouter._request(openrouter.BASE_URL + "/models/user", key, 20)["data"]}
-    for model in MODELS.values():
+    for model in models or MODELS.values():
         entry = catalog.get(model, {})
         if (not {"tools", "tool_choice", "reasoning"} <= set(entry.get("supported_parameters", []))
                 or (entry.get("reasoning") or {}).get("mandatory") is not False):
@@ -160,29 +163,35 @@ def dispatch(root, matrix, key, workers, transport):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="./benchmark paid", description=__doc__)
     parser.add_argument("--plan", action="store_true", help="inspect the matrix offline")
-    parser.add_argument("--workers", type=positive, default=WORKERS)
+    parser.add_argument("--lightning-rerun", action="store_true",
+                        help="Base and A+B, two Lightning trials per task, separate results")
+    parser.add_argument("--workers", type=positive)
     parser.add_argument("--key-file", type=Path)
     args = parser.parse_args(argv)
-    matrix = plans()
-    print(*MODELS.values(), sep="\n")
-    print(f"{len(matrix)} agents, {sum(len(p['jobs']) for p in matrix.values())} trials, one repeat, "
+    matrix = plans(args.lightning_rerun)
+    models = list(dict.fromkeys(job["model_id"] for p in matrix.values() for job in p["jobs"]))
+    args.workers = args.workers or (40 if args.lightning_rerun else WORKERS)
+    root = ROOT.with_name("lightning-rerun") if args.lightning_rerun else ROOT
+    print(*models, sep="\n")
+    print(f"{len(matrix)} agents, {sum(len(p['jobs']) for p in matrix.values())} trials, "
+          f"{'two repeats' if args.lightning_rerun else 'one repeat'}, "
           f"{args.workers} workers, {TIMEOUT}s per trial, reasoning disabled")
     if args.plan:
         return 0
-    ROOT.mkdir(exist_ok=True, parents=True)
-    with (ROOT / ".lock").open("a") as lock:
+    root.mkdir(exist_ok=True, parents=True)
+    with (root / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         for arm, plan in matrix.items():
-            path = ROOT / arm / "plan.json"
+            path = root / arm / "plan.json"
             if path.exists() and json.loads(path.read_text()) != plan:
                 raise ValueError(f"Code or configuration changed since {path}, refusing to mix runs")
             path.parent.mkdir(exist_ok=True)
             runner.write_json(path, plan)
-        if not any(pending(ROOT, matrix)):
+        if not any(pending(root, matrix)):
             print("All trials already scored")
             return 0
         key = openrouter.read_key(args.key_file)
-        return dispatch(ROOT, matrix, key, args.workers, preflight(key, args.workers))
+        return dispatch(root, matrix, key, args.workers, preflight(key, args.workers, models))
 
 
 if __name__ == "__main__":

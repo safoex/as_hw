@@ -1,4 +1,6 @@
 """One chat loop for both the original bash-only and catalog configurations."""
+from collections import deque
+import hashlib
 import json
 import time
 
@@ -30,6 +32,46 @@ TOOLS = [{
         },
     },
 }]
+
+
+def _call_key(call):
+    """Ignore provider IDs and JSON formatting, but preserve command text exactly."""
+    fn = call["function"]
+    args = fn.get("arguments")
+    try:
+        args = json.loads(args)
+    except (TypeError, ValueError):
+        pass
+    return hashlib.sha256(json.dumps([fn["name"], args], sort_keys=True).encode()).digest()
+
+
+class LoopGuard:
+    """Match complete exchanges so a new edit or changed test result breaks a cycle."""
+    warning = ("Loop detected: the same tool calls returned identical results three times. "
+               "Check the current state before editing again. Try a different action or finish.")
+
+    def __init__(self):
+        self.recent = deque(maxlen=12)
+        self.blocked = set()
+        self.ignored = 0
+
+    def observe(self, keys, replies):
+        if self.blocked:
+            if all(key in self.blocked for key in keys):
+                self.ignored += 1
+                return "stop" if self.ignored >= 4 else "block"
+            self.blocked.clear()
+            self.recent.clear()
+            self.ignored = 0
+        signature = tuple((key, hashlib.sha256(reply["content"].encode("utf-8", "replace")).digest())
+                          for key, reply in zip(keys, replies, strict=True))
+        self.recent.append(signature)
+        history = list(self.recent)
+        for size in range(1, len(history) // 3 + 1):
+            cycle = history[-size:]
+            if history[-3 * size:] == cycle * 3:
+                self.blocked = {key for step in cycle for key, _ in step}
+                return "warn"
 
 
 def invoke(name, args, toolbox, run_bash):
@@ -98,6 +140,7 @@ def run(*, prompt, model, api_key, base_url, run_bash, record, max_turns, deadli
     history = history_factory(system, prompt, tools, toolbox.log) if history_factory else None
     messages = [{"role": "system", "content": system}, {"role": "user", "content": prompt}]
     send = chat or post_chat
+    guard = LoopGuard()
     for turn in range(1, max_turns + 1):
         payload = {"model": model, "messages": history.messages() if history else list(messages),
                    "tools": tools, "tool_choice": "auto", "temperature": 0.1, "max_tokens": 4096}
@@ -115,9 +158,26 @@ def run(*, prompt, model, api_key, base_url, run_bash, record, max_turns, deadli
 
         # Only the final reply for each call enters the main history or compactor.
         exchange = [msg]
-        for call in calls:
-            result = dispatch(call, toolbox, run_bash, tool_policy, dict(request, chat=send))
+        keys = [_call_key(call) for call in calls]
+        skipped = []
+        changed = False
+        for key, call in zip(keys, calls, strict=True):
+            if not changed and key in guard.blocked:
+                skipped.append(call["id"])
+                result = "Skipped repeated call. " + guard.warning
+            else:
+                # A new edit can make a later test in the same batch meaningful.
+                changed = True
+                result = dispatch(call, toolbox, run_bash, tool_policy, dict(request, chat=send))
             exchange.append({"role": "tool", "tool_call_id": call["id"], "content": result})
+        action = guard.observe(keys, exchange[1:])
+        if (action or skipped) and toolbox is not None:
+            toolbox.log({"kind": "loop", "turn": turn, "action": action or "block",
+                         "tool_call_ids": skipped or [call["id"] for call in calls]})
+        if action == "stop":
+            return "loop"
+        if action == "warn":
+            exchange[-1]["content"] += "\n" + guard.warning
         if history:
             if turn < max_turns:
                 history.append(exchange, metrics["input_tokens"])

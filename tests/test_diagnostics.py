@@ -41,6 +41,18 @@ class DiagnosticTests(unittest.TestCase):
         changed = [assistant("pwd"), dict(kind="bash", command="ls"), dict(kind="result")]
         self.assertFalse(audit(changed)["dispatch_matches"])
 
+    def test_skipped_loop_calls_are_neither_executions_nor_expired_calls(self):
+        cmd = assistant("ls")
+        cmd.update(turn=1)
+        cmd["tool_calls"][0]["id"] = "call"
+        events = [cmd, dict(kind="bash", command="ls"), dict(kind="result"),
+                  dict(kind="loop", action="warn", turn=1, tool_call_ids=["call"]),
+                  dict(cmd, turn=2), dict(kind="loop", action="block", turn=2, tool_call_ids=["call"]),
+                  dict(cmd, turn=3), dict(kind="loop", action="stop", turn=3, tool_call_ids=["call"])]
+        info = audit(events)
+        self.assertTrue(info["dispatch_matches"])
+        self.assertEqual((info["native_calls"], info["dispatched"], info["expired"]), (3, 1, 0))
+
     def test_bad_arguments_and_unknown_test_count(self):
         bad = assistant("ls")
         bad["tool_calls"][0]["function"]["arguments"] = "["

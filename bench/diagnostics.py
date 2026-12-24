@@ -12,6 +12,10 @@ _FETCH_URL = re.compile(r"""\bfetch\s+['"]?https?://""")
 
 def inspect_trial(row, events, inspector, timeout):
     requested, executed = [], []
+    blocked = {(e["turn"], call_id) for e in events
+               if e["kind"] == "loop" and e["action"] in ("block", "stop")
+               for call_id in e["tool_call_ids"]}
+    dispatchable = []
     late = retries = replies = invalid = 0
     retry = False
     grade = None
@@ -28,6 +32,8 @@ def inspect_trial(row, events, inspector, timeout):
                     invalid += 1
                     continue
                 requested.append((fn["name"], args))
+                if (event.get("turn"), call.get("id")) not in blocked:
+                    dispatchable.append(requested[-1])
             # The runner starts its trace clock just before setting the agent deadline.
             # Only exclude a final, undispatched suffix on a timed-out turn.
             if row["status"] == "timeout" and event["elapsed_s"] >= timeout:
@@ -46,9 +52,9 @@ def inspect_trial(row, events, inspector, timeout):
         if kind in ("result", "tool"):
             replies += 1
 
-    gap = len(requested) - len(executed)
+    gap = len(dispatchable) - len(executed)
     expired = gap if 0 < gap <= late else 0
-    matched = (not invalid and requested[:len(requested)-expired] == executed
+    matched = (not invalid and dispatchable[:len(dispatchable)-expired] == executed
                and len(executed) + retries == replies)
     counts = grade["counts"]
     verdict = (grade["exit_code"] == 0 and bool(counts) and counts["tests"] > 0
